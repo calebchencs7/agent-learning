@@ -5216,7 +5216,7 @@ ORDER BY	按平均分从高到低排序
 
 
 
-# Python操作MySQL
+# Python MySQL
 
 ## 库安装
 
@@ -5626,7 +5626,7 @@ conn.close()
 
 
 
-# Redis数据库入门
+# Redis
 
 ## 介绍
 
@@ -6255,7 +6255,7 @@ r.close()
 
 # Data Analysis
 
-## 概述
+## Overview
 
 - `numpy`，科学计算库，主要做数学计算
 - `pandas`，数据分析库，主要做数据的清洗过滤、统计分组、查询计算等
@@ -6273,7 +6273,7 @@ r.close()
 
 三剑客不是Python自带的，需要安装
 
-### 安装
+安装
 
 ```bash
 pip install numpy pandas matplotlib -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
@@ -11802,7 +11802,7 @@ SC越接近1越好，在 k = 5处，SC = 0.55 最接近1
 
 ## 1 Deep Learning Overview
 
-### 1.1 深度学习概念
+### 深度学习概念
 
 - 深度学习是实现人工智能的一种途径，是机器学习的一个子集。
 - 深度学习是机器学习中对数据进行特征学习的算法, 以人工神经网络为结构, 可以实现**自动提取特征**
@@ -11818,14 +11818,14 @@ SC越接近1越好，在 k = 5处，SC = 0.55 最接近1
 
 
 
-### 1.2 深度学习特点
+### 深度学习特点
 
 - **多层非线性转换**：深度学习模型由多个层次组成，每一层都应用非线性激活函数对输入数据进行变换。较低的层级通常捕捉到简单的特征（如边缘、颜色等），而更高的层级则可以识别更复杂的模式（如物体或面部识别）。
 - **自动提取特征**：与传统机器学习算法不同，深度学习能够自动从原始数据中学习到有用的特征，而不需要人工特征工程。这使得深度学习在许多领域中表现出色。
 - **大量数据和高性能计算能力**：深度学习模型通常需要大量的标注数据和强大的计算资源（如GPU）来进行训练。大数据和高性能计算使得深度学习在图像识别、自然语言处理等领域取得了显著突破。
 - **可解释性差**：深度学习模型内部的运作机制相对不透明，被称为“黑箱”，这意味着理解模型为什么做出特定决策可能会比较困难。这对某些应用场景来说是一个挑战。
 
-### 1.3 深度学习模型
+### 深度学习模型
 
 -  人工神经网络(Artificial Neural Network,ANN) :  感知机
 - 卷积神经网络(Convolution Neural Network, CNN) 
@@ -11847,7 +11847,7 @@ SC越接近1越好，在 k = 5处，SC = 0.55 最接近1
 - 图神经网络(Graph Neural Network, GNN)
 - ...
 
-### 1.4 深度学习应用场景
+### 深度学习应用场景
 
 - ==计算机视觉（Computer Vision）==
 
@@ -11892,7 +11892,7 @@ SC越接近1越好，在 k = 5处，SC = 0.55 最接近1
 
 
 
-###  1.5 深度学习发展史
+###  深度学习发展史
 
 - 早期探索
 
@@ -11931,7 +11931,7 @@ SC越接近1越好，在 k = 5处，SC = 0.55 最接近1
 
 ## 2 PyTorch 
 
-### PyTorch框架简介
+### Overview
 
 #### 什么是PyTorch
 
@@ -12005,11 +12005,11 @@ SC越接近1越好，在 k = 5处，SC = 0.55 最接近1
 
 
 
+### Tensor
 
+#### 张量创建
 
-### 张量创建
-
-#### 什么是张量
+##### 什么是张量
 
 > 张量是PyTorch中的核心数据抽象
 
@@ -12017,6 +12017,1036 @@ SC越接近1越好，在 k = 5处，SC = 0.55 最接近1
 
 - PyTorch中，张量以"类"的形式封装起来，对张量的一些运算、处理的方法（数值计算、矩阵操作、自动求导）被封装在类中。
 
+==多个二维张量组成三维张量==
+
+<img src="./Python基础与高阶.assets/image-20261112130156590.png" alt="image-20261112130156590" style="zoom:50%;" />
+
+==多个三维张量组成四维张量==
+
+
+
+<img src="./Python基础与高阶.assets/image-20261112130227329.png" alt="image-20261112130227329" style="zoom:50%;" />
+
+
+
+
+
+==多个四维张量组成五维张量==
+
+<img src="./Python基础与高阶.assets/image-20261112130302108.png" alt="image-20261112130302108" style="zoom:50%;" />
+
+##### 基本创建方式
+
+> - 张量的数据类型有
+>
+>   ![image-20261112130622749](./Python基础与高阶.assets/image-20261112130622749.png)
+>
+> - 张量中默认的数据类型是**float32(torch.FloatTensor)**
+
+- **torch.tensor(data=, dtype=) 根据指定数据创建张量**
+
+  ```python
+  import torch  # 需要安装torch模块
+  import numpy as np
+  
+  # 1. 创建张量标量
+  data = torch.tensor(10)
+  print(data) 											# tensor(10)
+  # 2. numpy 数组, 由于data为float64, 张量元素类型也是float64
+  data = np.random.randn(2, 3)			# 返回服从标准正态分布的指定形状的张量
+  data = torch.tensor(data) 				# tensor([[-1.9196,  1.5890,  1.3289], [ 0.4954,  0.1302, -0.3858]], dtype=torch.float64)
+  print(data)
+  # 3. 列表, 浮点类型默认float32
+  data = [[10., 20., 30.], [40., 50., 60.]]
+  data = torch.tensor(data) 				#	tensor([[10., 20., 30.],[40., 50., 60.]])
+  print(data)
+  ```
+
+- **torch.Tensor(size=) 根据形状创建张量, 其也可用来创建指定数据的张量**
+
+  ```python
+  # 1. 创建2行3列的张量, 默认 dtype 为 float32
+  data = torch.Tensor(2, 3)
+  print(data) 										# tensor([[0., 0., 0.],[0., 0., 0.]])
+  # 2. 注意: 如果传递列表, 则创建包含指定元素的张量
+  data = torch.Tensor([10]) 		
+  print(data)											# tensor([10.])
+  data = torch.Tensor([10, 20]) 
+  print(data)											# tensor([10., 20.])
+  ```
+
+- **torch.IntTensor()/torch.FloatTensor() 创建指定类型的张量**
+
+  ```python
+  # 1. 创建2行3列, dtype 为 int32 的张量
+  data = torch.IntTensor(2, 3)
+  print(data)									# tensor([[0, 0, 0],[0, 0, 0]], dtype=torch.int32)
+  # 2. 注意: 如果传递的元素类型不正确, 则会进行类型转换
+  data = torch.IntTensor([2.5, 3.3])
+  print(data)									# tensor([2, 3], dtype=torch.int32)
+  # 3. 其他的类型
+  data = torch.ShortTensor()  # int16
+  data = torch.LongTensor()   # int64
+  data = torch.FloatTensor()  # float32
+  data = torch.DoubleTensor() # float64
+  ```
+
+##### 线性和随机张量
+
+- **torch.arange(start=, end=, step=)：固定步长线性张量**
+
+- **torch.linspace(start=, end=, steps=)：固定元素数线性张量**
+
+  ```python
+  # 1. 在指定区间按照步长生成元素 [start, end, step) 左闭右开
+  data = torch.arange(0, 10, 2)
+  print(data) 								# tensor([0, 2, 4, 6, 8])
+  
+  # 2. 在指定区间按照元素个数生成 [start, end, steps] 左闭右闭
+  # step = (end-start) / (steps-1)
+  # value_i = start + step * i
+  data = torch.linspace(0, 9, 10)
+  print(data) 								# tensor([0., 1., 2., 3., 4., 5., 6., 7., 8., 9.])
+  ```
+
+- **torch.randn/rand(size=) 创建随机浮点类型张量**
+
+- **torch.randint(low=, high=, size=) 创建随机整数类型张量 左闭右开**
+
+- **torch.initial_seed() 和 torch.manual_seed(seed=) 随机种子设置**
+
+  ```python
+  # 1. 创建随机张量
+  data = torch.randn(2, 3)  # 创建指定形状 0 ≤ x < 1 的均匀分布的随机张量
+  print(data) 											# tensor([[ 0.7517,  0.3704,  0.6011],[-0.9338,  1.5613, -1.0852]])
+  data = torch.randn((2,3)) # 创建指定形状的随机正态分布张量 tensor([[-0.0753,  1.7874,  0.3362],[ 0.2477, -0.2665,  1.2888]])
+  
+  
+  data = torch.randint(1,10,(3,3)) #从1到9里面任意选择整数，创建3行3列张量 
+  print(data)											 # tensor([[7, 7, 5],[8, 8, 8],[6, 9, 4]])
+  
+  
+  # 查看随机数种子
+  print('随机数种子:', torch.initial_seed())# 随机数种子: 15003469954116408119
+  
+  # 2. 随机数种子设置 
+  torch.manual_seed(100)
+  data = torch.randn(2, 3) 
+  print(data)												# tensor([[ 0.3607, -0.2859, -0.3938],[ 0.2429, -1.3833, -2.3134]])
+  print('随机数种子:', torch.initial_seed()) # 随机数种子: 100
+  
+  
+  ```
+
+##### 指定值张量
+
+- **torch.zeros(size=) 和 torch.zeros_like(input=) 创建全0张量**
+
+  ```python
+  # 1. 创建指定形状全0张量
+  data = torch.zeros(2, 3)
+  print(data) 											# tensor([[0., 0., 0.],[0., 0., 0.]])
+  
+  # 2. 根据张量形状创建全0张量
+  print(torch.zeros_like(data))    # 2行3列, 全0张量 tensor([[0., 0., 0.],[0., 0., 0.]])
+  print(torch.zeros_like(torch.tensor([1, 2, 3])))    # 1行3列, 全0张量 tensor([0, 0, 0])
+  ```
+
+- **torch.ones(size=) 和 torch.ones_like(input=) 创建全1张量**
+
+  ```python
+  # 1. 创建指定形状全1张量
+  data = torch.ones(2, 3)
+  print(data) 										# tensor([[1., 1., 1.],[1., 1., 1.]])
+  
+  # 2. 根据张量形状创建全1张量
+  data = torch.ones_like(data)
+  print(data)											# tensor([[1., 1., 1.],[1., 1., 1.]])
+  ```
+
+- **torch.full(size=, fill_value=) 和 torch.full_like(input=, fill_value=) 创建全为指定值张量**
+
+  ```python
+  # 1. 创建指定形状指定值的张量
+  data = torch.full([2, 3], 10)
+  print(data) 									  # tensor([[10, 10, 10],[10, 10, 10]])
+  
+  # 2. 根据张量形状创建指定值的张量
+  data = torch.full_like(data, 20)
+  print(data) 										# tensor([[20, 20, 20],[20, 20, 20]])
+  ```
+
+##### 指定元素类型张量
+
+- **data.type(dtype=)**
+
+  ```python
+  data = torch.full([2, 3], 10)
+  print(data.dtype)												# torch.int64
+  # 将 data 元素类型转换为 float64 类型
+  data = data.type(torch.DoubleTensor)
+  print(data.dtype)												# torch.float64
+  # 转换为其他类型
+  # data = data.type(torch.ShortTensor)
+  # data = data.type(torch.IntTensor)
+  # data = data.type(torch.LongTensor)
+  # data = data.type(torch.FloatTensor)
+  # data = data.type(dtype=torch.float16)
+  ```
+
+- **data.half/float/double/short/int/long()**
+
+  ```python
+  data = torch.full([2, 3], 10)
+  print(data.dtype)												# torch.int64
+  # 将 data 元素类型转换为 float64 类型
+  data = data.double()									  # torch.float64
+  print(data.dtype)
+  # 转换为其他类型
+  # data = data.short()
+  # data = data.int()
+  # data = data.long()
+  # data = data.float()
+  ```
+
+
+
+#### 张量类型转换
+
+##### 张量转换为NumPy数组
+
+- **使用 t.numpy() 函数可以将张量转换为 ndarray 数组，但是共享内存，可以使用copy函数避免共享。**
+
+  ```python
+  # 场景1: 张量 -> numpy数组.  torch.Tensor.numpy()  默认: 共享内存.
+  # 1. 定义张量.
+  t1 = torch.tensor([1,2,3])
+  print(f"t1:{t1}")
+  # 2. 将张量 转成 numpy数组.
+  n1 = t1.numpy()         # 共享内存
+  n2 = t1.numpy().copy()  # 不共享内存
+  print(f"n1:{n1}, type：{type(n1)}")
+  print(f"n2:{n2}, type:{type(n2)}")
+  
+  # 3. 修改 tensor张量的值.
+  t1[0] = 100
+  
+  # 4. 打印上述3个变量的值.
+  print(f"t1:{t1}") # t1:tensor([100,   2,   3])
+  print(f"n1:{n1}") # n1:[100   2   3]  # 共享内存, 所以n1的值也被修改了.
+  print(f"n2:{n2}") # n2:[1   2   3]  # 不共享内存, 所以n2的值没有被修改.
+  print('=' * 20)
+  ```
+
+##### NumPy数组转换为张量
+
+- **使用 torch.from_numpy(ndarray=) 可以将ndarray数组转换为 tensor张量，默认共享内存，使用copy函数避免共享。**
+
+- **使用 torch.tensor(data=) 可以将ndarray数组转换为tensor张量，默认不共享内存。**
+
+  ```python
+  # 场景2: numpy数组 -> 张量.
+  # 方式1: torch.from_numpy(numpy数组) 方式
+  # 1. 定义 numpy数组.
+  n1 = np.array([1,2,3])
+  print(f"n1:{n1}, type：{type(n1)}") # n1:[1 2 3], type：<class 'numpy.ndarray'>
+  
+  # 2. 把上述的numpy数组 转成 tensor张量.
+  t1 = torch.from_numpy(n1)  # 共享内存
+  print(f"t1:{t1}, type：{type(t1)}") # t1:tensor([1, 2, 3]), type：<class 'torch.Tensor'
+  t2 = torch.from_numpy(n1.copy())  # 不共享内存
+  print(f"t2:{t2}, type：{type(t2)}") # t2:tensor([1, 2, 3]), type：<class 'torch.Tensor'
+  
+  # 3. 修改ndarray数组的值.
+  n1[0] = 100
+  
+  # 4. 打印上述3个变量的值.
+  print(f"n1:{n1}") # n1:[100  2  3]
+  print(f"t1:{t1}") # t1:tensor([100,   2,   3])  # 共享内存, 所以t1的值也被修改了.
+  print(f"t2:{t2}") # t2:tensor([1, 2, 3])  # 不共享内存, 所以t2的值没有被修改.
+  print('=' * 20)
+  
+  # 方式2: torch.tensor()方式. 这种方式创建出来的张量不会和numpy数组共享内存.
+  # 1. 创建 numpy数组.
+  n1 = np.array([1,2,3])
+  
+  
+  # 2. 把上述的numpy数组 转成 tensor张量.
+  t1 = torch.tensor(n1)  # 不共享内存
+  t2 = torch.tensor(n1.copy())  # 不共享内存
+  
+  # 4. 修改ndarray数组的值.
+  n1[0] = 100
+  
+  # 3. 打印上述3个变量的值.
+  print(f"n1:{n1}, type：{type(n1)}") # n1:[1 2 3], type：<class 'numpy.ndarray'>
+  print(f"t1:{t1}, type：{type(t1)}") # t1:tensor([1, 2, 3]), type：<class 'torch.Tensor'>
+  print(f"t2:{t2}, type：{type(t2)}") # t2:tensor([1, 2, 3]), type：<class 'torch.Tensor'>
+  ```
+
+##### 提取标量张量的数值
+
+- 对于只有一个元素的张量，使用item()函数将该值从张量中提取出来
+
+  ```python
+  # 当张量只包含一个元素时, 可以通过 item() 函数提取出该值
+  data = torch.tensor([30,])
+  print(data.item())
+  data = torch.tensor(30)
+  print(data.item())
+  ```
+
+
+
+#### 张量数值计算
+
+##### 基本运算
+
+加减乘除取负号：
+
+- +、-、*、/、-
+
+- add(other=)、sub、mul、div、neg 
+
+- `add_(other=)`、`sub_`、`mul_`、`div_`、`neg_`（其中带下划线的版本会修改原数据）
+
+  ```python
+  data = torch.randint(0, 10, [2, 3])
+  print(data)
+  # 1. 不修改原数据
+  new_data = data.add(10)  # 等价 new_data = data + 10
+  print(new_data)
+  # 2. 直接修改原数据 注意: 带下划线的函数为修改原数据本身
+  data.add_(10)  # 等价 data += 10
+  print(data)
+  # 3. 其他函数
+  print(data.sub(100))
+  print(data.mul(100))
+  print(data.div(100))
+  print(data.neg())
+  ```
+
+##### 点乘运算
+
+> 点乘（Hadamard）也称为元素级乘积，指的是相同形状的张量对应位置的元素相乘，使用mul和运算符 * 实现。
+>
+> ![image-20261113144138576](./Python基础与高阶.assets/image-20261113144138576.png)
+
+```python
+data1 = torch.tensor([[1, 2], [3, 4]])
+data2 = torch.tensor([[5, 6], [7, 8]])
+# 第一种方式
+data = torch.mul(data1, data2)
+print(data)
+# 第二种方式
+data = data1 * data2
+print(data)
+```
+
+#####  矩阵乘法运算
+
+> 矩阵乘法运算要求第一个矩阵 shape: (n, m)，第二个矩阵 shape: (m, p), 两个矩阵点积运算 shape 为: (n, p)。
+
+- 运算符 @ 用于进行两个矩阵的乘积运算
+
+- torch.matmul(input=, other=) 对进行乘积运算的两矩阵形状没有限定。对于输入shape不同的张量, 对应的最后几个维度必须符合矩阵运算规则
+
+  ```python
+  # 点积运算
+  data1 = torch.tensor([[1, 2], [3, 4], [5, 6]])
+  data2 = torch.tensor([[5, 6], [7, 8]])
+  # 方式一:
+  data3 = data1 @ data2
+  print("data3-->", data3)
+  # 方式二:
+  data4 = torch.matmul(data1, data2)
+  print("data4-->", data4)
+  ```
+
+##### 张量运算函数
+
+- `tensor.mean(dim=)`:平均值
+
+- `tensor.sum(dim=)`:求和
+
+- `tensor.min/max(dim=)`:最小值/最大值
+
+- `tensor.pow(exponent=)`:幂次方 $$x^n$$
+
+- `tensor.sqrt(dim=)`:平方根
+
+- `tensor.exp()`:指数 $$e^x$$
+
+- `tensor.log(dim=)`:对数 以e为底
+
+- dim=0按列计算,dim=1按行计算
+
+  ```python
+  import torch
+  
+  
+  data = torch.randint(0, 10, [2, 3], dtype=torch.float64)
+  print(data)
+  # 1. 计算均值
+  # 注意: tensor 必须为 Float 或者 Double 类型
+  print(data.mean())
+  print(data.mean(dim=0))  # 按列计算均值
+  print(data.mean(dim=1))  # 按行计算均值
+  # 2. 计算总和
+  print(data.sum())
+  print(data.sum(dim=0))
+  print(data.sum(dim=1))
+  # 3. 计算平方
+  print(torch.pow(data，2))
+  # 4. 计算平方根
+  print(data.sqrt())
+  # 5. 指数计算, e^n 次方
+  print(data.exp())
+  # 6. 对数计算
+  print(data.log())  # 以 e 为底
+  print(data.log2())
+  print(data.log10())
+  ```
+
+
+
+#### 张量运算函数
+
+- `tensor.mean(dim=)`:平均值
+
+- `tensor.sum(dim=)`:求和
+
+- `tensor.min/max(dim=)`:最小值/最大值
+
+- `tensor.pow(exponent=)`:幂次方 $$x^n$$
+
+- `tensor.sqrt(dim=)`:平方根
+
+- `tensor.exp()`:指数 $$e^x$$
+
+- `tensor.log(dim=)`:对数 以e为底
+
+- dim=0按列计算,dim=1按行计算
+
+  ```python
+  import torch
+  
+  
+  data = torch.randint(0, 10, [2, 3], dtype=torch.float64)
+  print(data)
+  # 1. 计算均值
+  # 注意: tensor 必须为 Float 或者 Double 类型
+  print(data.mean())
+  print(data.mean(dim=0))  # 按列计算均值
+  print(data.mean(dim=1))  # 按行计算均值
+  # 2. 计算总和
+  print(data.sum())
+  print(data.sum(dim=0))
+  print(data.sum(dim=1))
+  # 3. 计算平方
+  print(torch.pow(data，2))
+  # 4. 计算平方根
+  print(data.sqrt())
+  # 5. 指数计算, e^n 次方
+  print(data.exp())
+  # 6. 对数计算
+  print(data.log())  # 以 e 为底
+  print(data.log2())
+  print(data.log10())
+  ```
+
+#### 张量索引操作
+
+> 我们在操作张量时，经常需要去获取某些元素就进行处理或者修改操作，在这里我们需要了解在torch中的索引操作。
+
+```python
+import torch
+
+
+# 随机生成数据
+data = torch.randint(0, 10, [4, 5])
+print(data)
+
+# 1.简单行、列索引
+print(data[0])
+print(data[:, 0])
+
+# 2.列表索引
+# 返回 (0, 1)、(1, 2) 两个位置的元素
+print(data[[0, 1], [1, 2]])
+# 返回 0、1 行的 1、2 列共4个元素
+print(data[[[0], [1]], [1, 2]])
+
+
+# 3.范围索引
+# 前3行的前2列数据
+print(data[:3, :2])
+# 第2行到最后的前2列数据
+print(data[2:, :2])
+
+# 4.布尔索引
+# 第三列大于5的行数据
+print(data[data[:, 2] > 5])
+# 第二行大于5的列数据
+print(data[:, data[1] > 5])
+
+# 5.多维索引
+# 随机生成三维数据
+data = torch.randint(0, 10, [3, 4, 5])
+print(data)
+# 获取0轴上的第一个数据
+print(data[0, :, :])
+# 获取1轴上的第一个数据
+print(data[:, 0, :])
+# 获取2轴上的第一个数据
+print(data[:, :, 0])
+```
+
+#### 张量形状操作
+
+> 张量形状操作是指对张量的维度进行变换的一系列操作。
+>
+> 张量的形状则描述了每个维度上的元素数量。
+
+#####  reshape
+
+> 保证张量数据不变的前提下改变数据的维度
+
+```python
+import torch
+
+data = torch.tensor([[10, 20, 30], [40, 50, 60]])
+# 1. 使用 shape 属性或者 size 方法都可以获得张量的形状
+print(data.shape, data.shape[0], data.shape[1])
+print(data.size(), data.size(0), data.size(1))
+
+# 2. 使用 reshape 函数修改张量形状
+new_data = data.reshape(1, 6)
+print(new_data.shape)
+```
+
+##### squeeze和unsqueeze
+
+> squeeze：删除指定位置形状为1的维度，不指定位置删除所有形状为1的维度，==降维==
+>
+> unsqueeze：在指定位置添加形状为1的维度，==升维==
+
+```python
+mydata1 = torch.tensor([1, 2, 3, 4, 5])             
+print('mydata1--->', mydata1.shape, mydata1) # 一个普通的数组 1维数据
+mydata2 = mydata1.unsqueeze(dim=0)
+print('在0维度上 拓展维度：', mydata2, mydata2.shape)  # 1*5
+mydata3 = mydata1.unsqueeze(dim=1)
+print('在1维度上 拓展维度：', mydata3, mydata3.shape)  # 5*1
+mydata4 = mydata1.unsqueeze(dim=-1)
+print('在-1维度上 拓展维度：', mydata4, mydata4.shape) # 5*1
+mydata5 = mydata4.squeeze()
+print('压缩维度：', mydata5, mydata5.shape)  # 1*5
+```
+
+##### transpose和permute
+
+> transpose：实现交换张量形状的指定维度, 例如: 一个张量的形状为 (2, 3, 4) ，把 3 和 4 进行交换, 将张量的形状变为 (2, 4, 3) 
+>
+> permute：一次交换更多的维度
+
+```python
+data = torch.tensor(np.random.randint(0, 10, [3, 4, 5]))
+print('data shape:', data.size())
+# 1. 交换1和2维度
+mydata2 = torch.transpose(data, 1, 2)
+print('mydata2.shape--->', mydata2.shape)
+# 2. 将data 的形状修改为 (4, 5, 3), 需要变换多次
+mydata3 =  torch.transpose(data, 0, 1)
+mydata4 = torch.transpose(mydata3, 1, 2)
+print('mydata4.shape--->', mydata4.shape)
+# 3. 使用 permute 函数将形状修改为 (4, 5, 3)
+# 3-1 方法1
+mydata5 = torch.permute(data, [1, 2, 0])
+print('mydata5.shape--->', mydata5.shape)
+# 3-2 方法2
+mydata6 = data.permute([1, 2, 0])
+print('mydata6.shape--->', mydata6.shape)
+```
+
+##### view和contiguous
+
+> view函数也可以用于修改张量的形状，只能用于修改连续的张量。在PyTorch中，有些张量的底层数据在内存中的存储顺序与其在张量中的逻辑顺序不一致，view函数无法对这样的张量进行变形处理，例如: 一个张量经过了 transpose 或者 permute 函数的处理之后，就无法使用 view 函数进行形状操作。 
+>
+> contiguous：将不连续张量转为连续张量
+>
+> is_contiguous：判断张量是否连续,返回True或False
+
+```python
+# 1 一个张量经过了 transpose 或者 permute 函数的处理之后，就无法使用 view 函数进行形状操作
+# 若要使用view函数, 需要使用contiguous() 变成连续以后再使用view函数
+# 2 判断张量是否连续
+data = torch.tensor([[10, 20, 30],[40, 50, 60]])
+print('data--->', data, data.shape)
+# 1 判断张量是否连续
+print(data.is_contiguous()) # True
+# 2 view
+mydata2 = data.view(3, 2)
+print('mydata2--->', mydata2, mydata2.shape)
+# 3 判断张量是否连续
+print('mydata2.is_contiguous()--->', mydata2.is_contiguous())
+# 4 使用 transpose 函数修改形状
+mydata3 = torch.transpose(data, 0, 1)  
+print('mydata3--->', mydata3, mydata3.shape)
+print('mydata3.is_contiguous()--->', mydata3.is_contiguous())
+# 5 需要先使用 contiguous 函数转换为连续的张量，再使用 view 函数
+print (mydata3.contiguous().is_contiguous())
+mydata4 = mydata3.contiguous().view(2, 3)
+print('mydata4--->', mydata4.shape, mydata4)
+```
+
+#### 张量拼接操作
+
+> 张量拼接操作用于组合来自不同来源或经过不同处理的数据。
+
+##### cat/concat
+
+> 沿着现有维度连接一系列张量。所有输入张量除了指定的拼接维度外，其他维度必须匹配。
+
+```python
+import torch
+
+
+data1 = torch.randint(0, 10, [1, 2, 3])
+data2 = torch.randint(0, 10, [1, 2, 3])
+print(data1)
+print(data2)
+# 1. 按0维度拼接
+new_data = torch.cat([data1, data2], dim=0)
+print(new_data)
+print(new_data.shape)
+# 2. 按1维度拼接
+new_data = torch.cat([data1, data2], dim=1)
+print(new_data)
+print(new_data.shape)
+# 3. 按2维度拼接
+new_data = torch.cat([data1, data2], dim=2)
+print(new_data)
+print(new_data.shape)
+```
+
+##### stack
+
+> 在一个新的维度上连接一系列张量，这会增加一个新维度，并且所有输入张量的形状必须完全相同。
+
+```python
+import torch
+data1 = torch.randint(0, 10, [2, 3])
+data2 = torch.randint(0, 10, [2, 3])
+print(data1)
+print(data2)
+# 1. 在0维度上拼接
+new_data = torch.stack([data1, data2], dim=0)
+print(new_data)
+print(new_data.shape)
+# 2. 在1维度上拼接
+new_data = torch.stack([data1, data2], dim=1)
+print(new_data)
+print(new_data.shape)
+# 3. 在2维度上拼接
+new_data = torch.stack([data1, data2], dim=2)
+print(new_data)
+print(new_data.shape)
+```
+
+
+
+### Automatic Differentiation
+
+> 自动微分就是自动计算梯度值,也就是计算导数。
+
+- 什么是梯度
+  - 对函数求导的值就是梯度
+- 什么是梯度下降法
+  - 是一种求最优梯度值的方法,使得损失函数的值最小
+- 梯度经典语录
+  - **对函数求导得到的值就是梯度** （在数值上的理解）
+    - 在某一个点上，对函数求导得到的值就是该点的梯度
+    - 没有点就无法求导,没有梯度
+  - **梯度就是上山下山最快的方向** （在方向上理解)
+  - **在平面内，梯度就是某一点上的斜率** 
+    - y = 2x^2 某一点x=1的梯度，就是这一点上的斜率
+  - **反向传播传播的是梯度**
+    - 反向传播利用链式法则不断的从后向前求导，求出来的值就是梯度，所以大家都经常说反向传播传播的是梯度
+  - **链式法则中，梯度相乘，就是传说中的梯度传播**
+
+训练神经网络时，最常用的算法就是反向传播。在该算法中，参数（模型权重）会根据损失函数关于对应参数的梯度进行调整。为了计算这些梯度，PyTorch内置了名为 torch.autograd 的微分模块。它支持任意计算图的自动梯度计算：
+
+![1733908229516](./Python基础与高阶.assets/1733908229516.png)
+
+接下来我们使用这个结构进行自动微分模块的介绍，我们使用 backward 方法、grad 属性来实现梯度的计算和访问。
+
+#### 梯度基本计算
+
+> - ==pytorch不支持向量张量对向量张量的求导,只支持标量张量对向量张量的求导==
+>   - x如果是张量,y必须是标量(一个值)才可以进行求导
+> - 计算梯度: `y.backward()`, y是一个标量
+> - 获取x点的梯度值: `x.grad`, 会累加上一次的梯度值
+
+- 标量张量梯度计算
+
+  ```python
+  # 定义一个标量张量(点)
+  # requires_grad=:默认为False,不会自动计算梯度;为True的话是将自动计算的梯度值保存到grad中
+  x = torch.tensor(10, requires_grad=True, dtype=torch.float32)
+  print("x-->", x)
+  
+  # 定义一个曲线
+  y = 2 * x ** 2
+  print("y-->", y)
+  # 查看梯度函数类型,即曲线函数类型
+  print(y.grad_fn)
+  
+  # 计算x点的梯度
+  # 此时y是一个标量,可以不用使用y.sum()转换成标量
+  print("y.sum()-->", y.sum())
+  # y'|(x=10) = (2*x**2)'|(x=10) = 4x|(x=10) = 40
+  y.sum().backward()
+  
+  # 打印x的梯度值
+  print("x的梯度值是:", x.grad)
+  ```
+
+- 向量张量梯度计算
+
+  ```python
+  # 定义一个向量张量(点)
+  x = torch.tensor([10, 20], requires_grad=True, dtype=torch.float32)
+  print("x-->", x)
+  
+  # 定义一个曲线
+  y = 2 * x ** 2
+  print("y-->", y)
+  
+  # 计算梯度
+  # x和y都是向量张量,不能进行求导,需要将y转换成标量张量-->y.sum()
+  # y'|(x=10) = (2*x**2)'|(x=10) = 4x|(x=10) = 40
+  # y'|(x=20) = (2*x**2)'|(x=20) = 4x|(x=20) = 80
+  y.sum().backward()
+  
+  # 打印x的梯度
+  print("x.grad-->", x.grad)
+  ```
+
+####  梯度下降法求最优解
+
+- 梯度下降法公式: `w = w - r * grad` (r是学习率, grad是梯度值)
+
+- 清空上一次的梯度值: `x.grad.zero_()`
+
+  ```python
+  # 求 y = x**2 + 20 的极小值点 并打印y是最小值时 w的值(梯度)
+  # 1 定义点 x=10 requires_grad=True  dtype=torch.float32
+  # 2 定义函数 y = x**2 + 20
+  # 3 利用梯度下降法 循环迭代1000 求最优解
+  # 3-1 正向计算(前向传播)
+  # 3-2 梯度清零 x.grad.zero_()
+  # 3-3 反向传播
+  # 3-4 梯度更新 x.data = x.data - 0.01 * x.grad
+  
+  
+  # 1 定义点x=10 requires_grad=True  dtype=torch.float32
+  x = torch.tensor(10, requires_grad=True, dtype=torch.float32)
+  
+  # 2 定义函数 y = x ** 2 + 20
+  y = x ** 2 + 20
+  print('开始 权重x初始值:%.6f (0.01 * x.grad):无 y:%.6f' % (x, y))
+  
+  # 3 利用梯度下降法 循环迭代1000 求最优解
+  for i in range(1, 1001):
+  
+      # 3-1 正向计算(前向传播)
+      y = x ** 2 + 20
+  
+      # 3-2 梯度清零 x.grad.zero_()
+      # 默认张量的 grad 属性会累加历史梯度值 需手工清零上一次的提取
+      # 一开始梯度不存在, 需要做判断
+      if x.grad is not None:
+          x.grad.zero_()
+  
+      # 3-3 反向传播
+      y.sum().backward()
+  
+      # 3-4 梯度更新 x.data = x.data - 0.01 * x.grad
+      # x.data是修改原始x内存中的数据,前后x的内存空间一样;如果使用x,此时修改前后x的内存空间不同
+      x.data = x.data - 0.01 * x.grad  # 注：不能 x = x - 0.01 * x.grad 这样写
+  
+      print('次数:%d 权重x: %.6f, (0.01 * x.grad):%.6f y:%.6f' % (i, x, 0.01 * x.grad, y))
+          
+  print('x：', x, x.grad, 'y最小值', y)
+  ```
+
+#### 梯度计算注意点
+
+- 不能将自动微分的张量转换成numpy数组，会发生报错，可以通过detach()方法实现
+
+  ```python
+  # 定义一个张量
+  x1 = torch.tensor([10, 20], requires_grad=True, dtype=torch.float64)
+  
+  # 将x张量转换成numpy数组
+  # 发生报错,RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead.
+  # 不能将自动微分的张量转换成numpy数组
+  # print(x1.numpy())
+  
+  # 通过detach()方法产生一个新的张量,作为叶子结点
+  x2 = x1.detach()
+  # x1和x2张量共享数据,但是x2不会自动微分
+  print(x1.requires_grad)
+  print(x2.requires_grad)
+  # x1和x2张量的值一样,共用一份内存空间的数据
+  print(x1.data)
+  print(x2.data)
+  print(id(x1.data))
+  print(id(x2.data))
+  
+  # 将x2张量转换成numpy数组
+  print(x2.numpy())
+  ```
+
+#### 自动微分模块应用
+
+```python
+"""
+案例:
+    演示自动微分模块的应用 -> 理解即可, 主要是看看做了那些事儿, 后续到ANN(人工神经网络)中, 代码可能会做微调.
+"""
+
+# import modules
+import torch
+
+# 1. 定义输入张量x, 可以理解为: 神经网络某一层的输入数据.
+x = torch.ones(2, 5)
+print(f"神经网络初始输入数据x: \n{x}")
+# 2. 定义目标值张量y, 目标值代表了我们期望模型输出的结果.
+y = torch.zeros(2, 3)
+
+# 3. 初始化可学习的权重 w 和 偏置 b
+w = torch.randn(5, 3, requires_grad=True)
+b = torch.randn(3, requires_grad=True)
+print(f'初始的权重矩阵(w): \n{w}')
+print(f'初始的偏置矩阵(b): \n{b}')
+
+# 4. 计算神经网络输入值 z
+z = torch.matmul(x, w) + b
+
+# 5. 定义算是函数并计算损失.
+# 5.1 定义损失函数.
+loss_fn = torch.nn.MSELoss()
+# 5.2 具体的计算损失(值).
+loss = loss_fn(z, y)
+
+# 6. 进行自动微分, 根据链式法则计算上述 w和b的梯度.
+loss.backward()
+
+# 7. 打印w 和 b的梯度, 用于后续更新: w 和 b
+print(f'w(weight,权重)的梯度: \n{w.grad}')
+print(f'b(bias,偏置)的梯度: \n{b.grad}')
+```
+
+
+
+
+
+图示理解 输入x(2,5) ,权重(5,3),偏置3，最后输出2个结果
+
+![image-20261116201120921](./Python基础与高阶.assets/image-20261116201120921.png)
+
+
+
+### Linear Regression model
+
+我们使用 PyTorch 的各个组件来构建线性回归模型。在pytorch中进行模型构建的整个流程一般分为四个步骤：
+
+- 准备训练集数据
+- 构建要使用的模型
+- 设置损失函数和优化器
+- 模型训练
+
+
+
+<img src="./Python基础与高阶.assets/image-20261119143230732.png" alt="image-20261119143230732" style="zoom:33%;" />
+
+
+
+要使用的API：
+
+- 使用 PyTorch 的 nn.MSELoss() 代替平方损失函数
+- 使用 PyTorch 的 data.DataLoader 代替数据加载器
+- 使用 PyTorch 的 optim.SGD 代替优化器
+- 使用 PyTorch 的 nn.Linear 代替假设函数
+
+
+
+
+
+```python
+"""
+案例:
+    通过PyTorch框架, 模拟线性回归, 给后续课程做铺垫.
+
+后续的ANN(人工神经网络), CNN(卷积神经网络), RNN(循环神经网络)等等, 都会有 神经元 的概念.
+    (每个)神经元 = 加权求和 + 激活函数.
+
+总结:
+    如果你现在掌握了PyTorch构建线性回归的 模型训练步骤, 说明后续要用的 神经元的 加权求和这部分流程, 你就基本清楚了.
+"""
+
+# 导包
+import torch                                            # PyTorch框架,封装了张量的各种操作
+from torch.utils.data import TensorDataset, dataloader  # 构造数据集对象
+from torch.utils.data import DataLoader                 # 数据加载器
+from torch import nn                                    # nn模块中有平方损失函数和假设函数
+from torch import optim                                 # optim模块中有优化器函数
+from sklearn.datasets import make_regression            # 创建线性回归模型数据集
+import matplotlib.pyplot as plt                         # 绘图
+import matplotlib
+
+# 注意:新版本需要指定 matplotlib 使用 TkAgg 作为图形后端来渲染和显示图表
+# matplotlib.use('TkAgg')
+# 注意:中文显示需要额外设置字体
+plt.rcParams['font.sans-serif'] = ['Heiti TC']
+plt.rcParams['axes.unicode_minus'] = (
+    False  # 让坐标轴上的负数使用普通减号 -，代替默认的 Unicode 负号 −
+)
+
+# todo 1.构建线性回归数据集.
+def create_dataset():
+    # 1. 创建数据集, 采用: make_regression() 创建线性回归数据.
+    # coefficients: 线性回归模型的系数, 也就是权重. 例如: y = w * x + b, 那么w就是系数.
+    x, y, coef = make_regression(
+        n_samples=100,          # 样本数量
+        n_features=1,           # 特征数量
+        n_targets=1,            # 目标数量
+        bias=14.5,              # (初始)偏置
+        noise=10,               # 噪声
+        coef=True,              # 是否返回系数
+        random_state=30         # 随机种子
+    )
+
+    # 2. 把上述的 x(特征), y(标签) 封装成张量.
+    # 进化路线: 数据 -> Tensor张量 -> TensorDataSet数据集对象 -> DataLoader数据加载器
+    x = torch.tensor(x, dtype=torch.float32)
+    y = torch.tensor(y, dtype=torch.float32)
+
+    # 3. 返回结果
+    print(f'x: {x.shape}, y: {y.shape}, coef: {coef}')      # x: torch.Size([100, 1]), y: torch.Size([100]), coef: 20.648364149092824
+    print(f'x: {x}')
+    print(f'y: {y}')
+    print(f'coef: {coef}') # coef: 20.648364149092824
+    return x, y, coef
+
+
+# todo 2. 模型训练.
+def train(x,y,coef):
+    # 1. 基于x, y构建 数据集对象.   流程: 数据 -> Tensor张量 -> TensorDataSet数据集对象 -> DataLoader数据加载器
+    dataset = TensorDataset(x, y)
+    # 2. 预计上述的张量数据集对象，构建数据加载器
+    # 参数1:数据集对象；参数2:每批次的数据条数（共100条样本，如果设置为16，则有6批16个样本，一个批4个样本，共7个批次）；参数3:是否打乱数据（小技巧：训练集打乱，测试集不打乱）
+    dataloader = DataLoader(dataset, batch_size=16, shuffle=True)
+    # 3. 构建(线性回归)模型对象
+    # 参数1:输入的特征数量；参数2:输出的标签数量
+    model = nn.Linear(in_features=1, out_features=1)
+    # 4.  构建损失函数 -> (MSE 均方误差)
+    criterion = nn.MSELoss()
+    # 5. 构建优化器 -> (SGD 随机梯度下降)
+    # 参1:待优化的模型参数；参2:学习率
+    optimizer = optim.SGD(model.parameters(), lr=0.01)
+    # 6. 模型训练
+    # 6.1 定义变量，记录训练的的总轮数，每轮的平均损失，总损失，训练的样本数
+    epochs, loss_list = 100, []
+    # 6.2 具体的每轮训练的过程
+    for epoch in range(epochs):
+        total_loss, train_samples = 0.0, 0
+        # ---------------------- 完整的一轮训练从这开始------------------------
+        # 6.3 每轮都会针对于100条数据，按16条/批进行训练，这里是具体的每批次的训练过程
+        for x_train, y_train in dataloader:
+
+            # 6.4 模型预测（前向传播）
+            y_pred = model(x_train)
+
+            # 6.5 计算损失
+            # 细节：把真实值转成n行1列的维度，方便和预测值计算
+            loss = criterion(y_pred, y_train.reshape(-1,1)) # loss是该批次的平均损失，例如：16条数据的平均损失
+
+            # 6.6 计算总损失
+            total_loss += loss.item() * y_train.size(0)
+
+            # 6.7 计算训练的样本数（批次数）
+            train_samples += y_train.size(0)
+
+            # 6.8 反向传播,计算梯度,更新参数
+            if optimizer is not None:
+                optimizer.zero_grad()
+                loss.backward()
+                optimizer.step() # 等价于：w_new = w_old - 学习率 * 梯度
+
+            # 6.10 输出训练信息
+            print(f"轮数: {epoch + 1}, 平均损失: {total_loss / train_samples:.4f}, 训练样本(批次)数: {train_samples}")
+            # print(f"训练结束后，模型的权重和偏置: {model.weight.item()}, {model.bias.item()}")
+            # ---------------------- 完整的一轮训练从这结束------------------------
+
+        # 6.9 统计本轮的平均损失，并只在每轮结束时添加一次
+        loss_list.append(total_loss / train_samples)
+
+    # 6.11 打印最终信息
+    print(f"训练结束,模型参数:{model.state_dict()}")
+    # 训练结束,模型参数:OrderedDict([('weight', tensor([[21.5793]])), ('bias', tensor([14.6161]))])
+    # 真实参数：coef: 20.648364149092824, bias: 14.5
+
+    # 7. 可视化.
+    # 7.1 绘制损失变化曲线图.
+    plt.plot(range(epochs), loss_list)
+    plt.xlabel('训练的轮数')
+    plt.ylabel('该轮的平均损失值')
+    plt.title('损失变化曲线图')
+    plt.grid()  # 网格
+    plt.show()
+
+    # 7.2 绘制拟合直线.
+    # 7.2.1 绘制数据集(真实样本, 标签) 敏感点图
+    plt.scatter(x, y)
+    # 7.2.2 生成1000个x值(等差数列), 预测对应的y值.
+    x_plot = torch.linspace(x.min(), x.max(), 1000).reshape(-1, 1)
+
+    # 7.2.3 计算预测值.
+    with torch.no_grad():
+        y_pred = model(x_plot).squeeze(1) # 相当于y_pred = w * x_plot + b
+    # 7.2.4 计算真实值.
+    y_true = x_plot.squeeze(1) * coef + 14.5
+
+    # 7.2.5 绘制预测值 和 真实值的拟合回归线(直线)
+    plt.plot(x_plot, y_pred, label='预测值', color='red')
+    plt.plot(x_plot, y_true, label='真实值', color='green')
+
+    # 7.2.6 绘制图例, 网格, 标题.
+    plt.legend()
+    plt.grid()
+    plt.title('(PyTorch)Linear Regression -> Relationship between predicted and true values')
+    plt.show()
+
+# 测试代码
+if __name__ == '__main__':
+    # 1. 构建线性回归数据集.
+    x, y, coef = create_dataset()
+    # 2. 模型训练.
+    train(x, y, coef)
+```
+
+
+
+<img src="./Python基础与高阶.assets/image-20261119143350649.png" alt="image-20261119143350649" style="zoom:33%;" />
+
+
+
+
+
+<img src="./Python基础与高阶.assets/image-20261119143402617.png" alt="image-20261119143402617" style="zoom:33%;" />
 
 
 
@@ -12036,6 +13066,840 @@ SC越接近1越好，在 k = 5处，SC = 0.55 最接近1
 
 
 
+## 3 Artificial Neural Network
+
+### 什么是人工神经网络
+
+- 仿生生物学神经网络的计算模型
+- ANN(人工神经网络)->NN(神经网络)
+
+### 如何构建人工神经网络
+
+> 神经网络是由三个层, 每层由多个神经元构成
+
+- 输入层: 输入样本的特征值, 一层
+- 隐藏层: 提取复杂特征, 可以有多层
+- 输出层: 输出y值, y预测值
+
+### 人工神经网络内部状态值和激活值
+
+> 神经元如何工作
+
+- 内部状态值(加权求和值)
+  - `z=w1*x1+w2*x2+...+b`
+- 激活值
+  - `a=f(z)`
+
+## 4 Activation Function
+
+### 激活函数作用
+
+- 给神经网络模型中引入非线性因素
+- 生产环境中,问题存在线性不可分情况
+
+### 常见激活函数
+
+- sigmoid激活函数
+
+  - sigmoid激活值范围是[0, 1], 只有正信号, 没有负信号, 模型只能学习到正信号
+  - 加权求和值在[-6,6]范围, 计算激活值时分布到[0, 1], 否则激活值只能是0或1
+  - sigmoid激活函数导数值范围是[0,0.25], 加权求和值在[-6,6]范围, 激活值梯度才分布到[0, 0.25], 否则梯度为0
+  - 神经网络中梯度连乘, sigmoid激活函数梯度值很小, 接近0, 梯度消失 `0.25*0.25*0.25*...`
+  - sigmoid一般在二分类输出层使用, 如果神经网络隐藏层在5层之内也可以考虑使用sigmoid
+
+  ```python
+  # sigmoid激活值: torch.sigmoid(x)
+  
+  import torch
+  import matplotlib.pyplot as plt
+  
+  plt.rcParams['font.sans-serif'] = ['SimHei']  # 用来正常显示中文标签
+  plt.rcParams['axes.unicode_minus'] = False  # 用来正常显示负号
+  
+  
+  def dm01():
+  	# 创建x值, 线性模型输出值作为激活函数的输入值
+  	x = torch.linspace(-20, 20, 1000)
+  	# 计算激活值
+  	y = torch.sigmoid(input=x)
+  	# 创建画布对象和坐标轴对象
+  	_, axes = plt.subplots(1, 2)  # 一行两列, 绘制两个子图
+  	axes[0].plot(x, y)
+  	axes[0].grid()
+  	axes[0].set_title('sigmoid激活函数')
+  
+  	# 创建x值,可以自动微分, 线性模型输出值作为激活函数的输入值
+  	x = torch.linspace(-20, 20, 1000, requires_grad=True)
+  	torch.sigmoid(input=x).sum().backward()
+  	axes[1].plot(x.detach().numpy(), x.grad)
+  	axes[1].grid()
+  	axes[1].set_title('sigmoid激活函数')
+  	plt.show()
+  
+  
+  if __name__ == '__main__':
+  	dm01()
+  ```
+
+- tanh激活函数
+
+  - tanh激活值范围是[-1, 1], 既有正信号, 又有负信号, 激活值是以0对称, 模型可以学习到正负信号
+  - 加权求和值在[-3,3]范围, 计算激活值时分布到[-1, 1], 否则激活值只能是-1或1
+  - tanh激活函数导数值范围是[0,1], 加权求和值在[-3,3]范围, 相比sigmoid激活导数更大, 模型收敛程度更快, 但是如果加权求和值大于3或小于-3, 也是会导致梯度消失, 最好分布在0附近(梯度值最大)
+  - tanh激活函数可以在隐藏层使用, 不是优先选择, 浅层神经网络可以使用
+
+  ```python
+  # tanh激活值: torch.tanh(x)
+  
+  import torch
+  import matplotlib.pyplot as plt
+  from torch.nn import functional as F
+  # F.sigmoid()
+  # F.tanh()
+  
+  plt.rcParams['font.sans-serif'] = ['SimHei']  # 用来正常显示中文标签
+  plt.rcParams['axes.unicode_minus'] = False  # 用来正常显示负号
+  
+  
+  def dm01():
+  	# 创建x值, 线性模型输出值作为激活函数的输入值
+  	x = torch.linspace(-20, 20, 1000)
+  	# 计算激活值
+  	y = torch.tanh(input=x)
+  	# 创建画布对象和坐标轴对象
+  	_, axes = plt.subplots(1, 2)  # 一行两列, 绘制两个子图
+  	axes[0].plot(x, y)
+  	axes[0].grid()
+  	axes[0].set_title('tanh激活函数')
+  
+  	# 创建x值,可以自动微分, 线性模型输出值作为激活函数的输入值
+  	x = torch.linspace(-20, 20, 1000, requires_grad=True)
+  	torch.tanh(input=x).sum().backward()
+  	axes[1].plot(x.detach().numpy(), x.grad)
+  	axes[1].grid()
+  	axes[1].set_title('tanh激活函数')
+  	plt.show()
+  
+  
+  if __name__ == '__main__':
+  	dm01()
+  ```
+
+- relu激活函数
+
+  - relu激活值范围是[0, x], x是线性输出的正值, 只有正信号
+  - 加权求和值大于0, 也可以一部分小于0(神经元死亡, 防止过拟合)
+  - relu激活函数导数值0或1, 如果线性输出大于0, 导数为1, 不会出现梯度消失情况, 模型收敛程度更快; 如果线性输出小于0, 神经元死亡, 防止过拟合(选择leaky relu或prelu)
+  - relu激活函数优先选择, 计算复杂度最小, 大于0不存在梯度消失情况
+
+  ```python
+  # relu激活值: torch.relu(x)
+  
+  import torch
+  import matplotlib.pyplot as plt
+  from torch.nn import functional as F
+  # F.sigmoid()
+  # F.tanh()
+  
+  plt.rcParams['font.sans-serif'] = ['SimHei']  # 用来正常显示中文标签
+  plt.rcParams['axes.unicode_minus'] = False  # 用来正常显示负号
+  
+  
+  def dm01():
+  	# 创建x值, 线性模型输出值作为激活函数的输入值
+  	x = torch.linspace(-20, 20, 1000)
+  	# 计算激活值
+  	y = torch.relu(input=x)
+  	# torch.leaky_relu()
+  	# torch.prelu()
+  	# 创建画布对象和坐标轴对象
+  	_, axes = plt.subplots(1, 2)  # 一行两列, 绘制两个子图
+  	axes[0].plot(x, y)
+  	axes[0].grid()
+  	axes[0].set_title('relu激活函数')
+  
+  	# 创建x值,可以自动微分, 线性模型输出值作为激活函数的输入值
+  	x = torch.linspace(-20, 20, 1000, requires_grad=True)
+  	torch.relu(input=x).sum().backward()
+  	axes[1].plot(x.detach().numpy(), x.grad)
+  	axes[1].grid()
+  	axes[1].set_title('relu激活函数')
+  	plt.show()
+  
+  
+  if __name__ == '__main__':
+  	dm01()
+  ```
+
+- softmax激活函数
+
+  - 多分类任务的输出层使用, 将输出层加权求和值转换成概率 
+
+  ```python
+  import torch
+  import pandas as pd
+  
+  
+  def dm01():
+  	# 创建输出层加权求和值
+  	y = torch.tensor(data=[[0.2, 0.02, 0.15, 0.15, 1.3, 0.5, 0.06, 1.1, 0.05, 3.75],
+  						   [0.2, 0.02, 0.15, 3.75, 1.3, 0.5, 0.06, 1.1, 0.05, 0.15]])
+  	# softmax激活函数转换成概率值
+  	# 1轴按列计算
+  	# y_softmax = torch.softmax(input=y, dim=-1)
+  	y_softmax = torch.softmax(input=y, dim=1)
+  	print('y_softmax->', y_softmax)
+  
+  
+  if __name__ == '__main__':
+  	dm01()
+  ```
+
+### 如何选择激活函数
+
+- 隐藏层
+  - 优选relu激活函数, 其次选leaky relu/prelu
+  - 尽量少使用sigmoid激活函数, 可以使用tanh激活函数代替sigmoid激活函数  浅层神经网络
+- 输出层
+  - 二分类问题 sigmoid激活函数
+  - 多分类问题 softmax激活函数
+  - 回归问题 identity激活函数
+
+## 5 Parameter initialization
+
+### 参数初始化作用
+
+- 参数->w和b, 创建初版模型时指定w和b的值
+- 选择合适的参数, 计算得到的加权求和的值会落到激活函数合理的区间, 加快**模型收敛速度**以及增加不同**学习特征值**
+- 防止梯度消失和梯度爆炸
+- 提高收敛速度
+- 打破对称性：如果同一层的神经元采用完全相同的初始化，它们在相同输入下可能得到相同的梯度，并在训练中保持相同，无法学习到不同的特征。
+
+### 常见参数初始化方法
+
+- 均匀分布初始化：权重参数初始化从区间均匀取值，默认区间为（0，1）
+
+- 正态分布初始化：随机初始化从均值为0，标准差是1的高斯分布中取样
+
+  - 优点: 能有效打破对称性, 保持数据均衡.
+  - 缺点: 随机选择范围不当, 可能导致梯度问题.
+  - 适用场景: 浅层网络 或者 低复杂度模型,  隐藏层1~3层, 总层数不超过5层
+
+- 全0初始化：将神经网络中的所有权重参数初始化为0
+
+  - 优点: 实现简单
+
+  - 缺点: 无法打破对称性, 所有神经元更新方向相同, 无法有效训练
+
+    使用场景: 几乎不用, 仅用于 偏置项的初始化, 即: bias设置为0
+
+- 全1初始化：将神经网络中的所有权重参数初始化为0
+
+  -  优点: 实现简单
+  - 缺点: 无法打破对称性, 所有神经元更新方向相同, 训练效果差.  容易梯度爆炸.	        
+  - 使用场景: 测试和调试
+
+- 固定值初始化：将神经网络中的所有权重参数初始化为某个固定值
+
+  - 优点: 实现简单
+  - 缺点:
+    - 无法打破对称性, 所有神经元更新方向相同, 训练效果差
+    - 初始权重过大 或者 过小都可能导致 梯度爆炸或梯度消失
+  - 使用场景:测试或者调试
+
+- kaiming初始化：常用于 ReLU 及其变体
+
+  - 优点：适合ReLU及其变体, 能保持梯度稳定
+  - 缺点：对非ReLU激活函数效果一般
+  - 使用场景: 深层网络(10层及以上), 使用ReLU, Leaky ReLU激活函数
+
+- xavier初始化：常用于 Sigmoid、Tanh 等激活函数
+
+  - 优点: 使用Sigmoid, Tanh等激活函数, 解决梯度消失的问题
+  -  缺点: 对ReLU等激活函数效果欠佳.
+  -  使用场景: 深层网络(10层及以上), 使用Sigmoid, Tanh等激活函数.
+
+  ```python
+  import torch
+  import torch.nn as nn
+  
+  
+  # 随机参数初始化
+  def dm01():
+  	# 创建线性层对象, 对线性层的权重进行初始化
+  	# in_features: 输入神经元个数
+  	# out_features: 输出神经元个数
+  	linear1 = nn.Linear(in_features=5, out_features=8)
+  	linear2 = nn.Linear(in_features=8, out_features=10)
+  	# 均匀分布初始化，默认在(0，1)区间均匀分布, 可以通过a和b参数调整区间
+  	nn.init.uniform_(linear1.weight)
+      nn.init.uniform_(linear1.weight, a=-1/torch.sqrt(torch.tensor(5.0)), b=1/torch.sqrt(torch.tensor(5.0)))
+  	nn.init.uniform_(linear1.bias)
+  	print(linear1.weight)
+  	print(linear1.bias)
+  
+  
+  # 正态分布参数初始化
+  def dm02():
+  	# 创建线性层对象, 对线性层的权重进行初始化
+  	# in_features: 输入神经元个数
+  	# out_features: 输出神经元个数
+  	linear1 = nn.Linear(in_features=5, out_features=8)
+  	linear2 = nn.Linear(in_features=8, out_features=10)
+  	# 均匀分布初始化
+  	nn.init.normal_(linear1.weight)
+  	nn.init.normal_(linear1.bias)
+  	print(linear1.weight)
+  	print(linear1.bias)
+  
+  
+  # nn.init.zeros_()  # 全0初始化
+  # nn.init.ones_()  # 全1初始化
+  # nn.init.constant_(val=0.1)  # 全固定值初始化
+  # nn.init.kaiming_uniform_()  # 凯明均匀分布初始化
+  # nn.init.kaiming_normal_()  # 凯明正态分布初始化
+  # nn.init.xavier_uniform_()  # xavier均匀分布初始化
+  # nn.init.xavier_normal_()  # xavier正态分布初始化
+  
+  
+  if __name__ == '__main__':
+  	dm01()
+  	dm02()
+  ```
+
+### 如何选择参数初始化方法
+
+- 浅层神经网络可以选择随机初始化
+- 深层神经网络结合激活函数选择
+  - tanh激活函数 -> xavier初始化
+  - relu激活函数 -> kaiming初始化
+
+
+
+**如何选择参数初始化？**
+
+选择参数初始化时，我会主要考虑**网络结构、激活函数以及信号在网络中的传播情况**。目标是让各层的激活值和梯度保持在合理范围内，同时打破神经元之间的对称性，帮助模型稳定训练。
+
+对于使用 Sigmoid 或 Tanh 的网络，通常可以选择 Xavier 初始化，它会结合层的输入和输出维度来设置权重的初始范围；对于使用 ReLU 或 Leaky ReLU 的网络，通常选择 Kaiming 初始化，并根据实际激活函数设置相应参数。偏置一般可以初始化为零，因为权重已经通过随机初始化打破了对称性。
+
+实践中，我会优先采用框架或模型架构推荐的初始化方式，再观察训练初期的损失、激活值和梯度：如果出现梯度持续过大或过小，可以检查初始化尺度是否合适。同时也要结合学习率、归一化层和网络深度排查，因为训练不稳定并不一定完全由初始化造成。
+
+
+
+**浅层网络和深层网络角度，采用什么初始化，分析原因；Xavier 和 Kaiming初始化分别做了什么？**
+
+从浅层和深层网络的角度看，**网络越深，初始化对训练稳定性的影响通常越明显**。浅层网络中的信号经过的层数较少，对初始化尺度相对不那么敏感，可以使用尺度合理的小随机值，也可以直接采用 Xavier 或 Kaiming 初始化。深层网络中，激活值和梯度需要连续经过多层传播，如果每层都让它们的方差略微放大或缩小，这种变化就可能逐层累积，造成梯度爆炸或梯度消失。因此，深层网络更需要根据激活函数和网络结构选择合适的初始化方式；网络深度本身并不是选择 Xavier 还是 Kaiming 的唯一依据。
+
+**Xavier 初始化**的核心是根据一层的输入维度和输出维度调整随机权重的尺度，使信号在前向传播和反向传播时的方差尽量保持稳定。以正态分布版本为例，权重方差通常设置为 \(2/(fan_{in}+fan_{out})\)，其中 \(fan_{in}\) 和 \(fan_{out}\) 分别表示该层的输入和输出连接数。它常用于 Tanh 等近似对称的激活函数；不过，像 Sigmoid 这样的饱和激活函数在深层网络中仍可能出现梯度消失，初始化只能缓解，不能完全消除。
+
+**Kaiming 初始化**是在分析 ReLU 类激活函数的基础上设计的。由于 ReLU 会将负值置零，信号通过激活函数后会损失一部分方差，Kaiming 初始化因此使用相对更大的权重尺度来补偿。以适用于 ReLU、侧重保持前向传播方差的正态分布版本为例，权重方差通常设置为 \(2/fan_{in}\)。对于 Leaky ReLU 等变体，还需要根据负半轴的斜率调整初始化尺度。
+
+实际选择时，我会优先根据激活函数和具体架构来决定：Tanh 类网络通常考虑 Xavier，ReLU 类网络通常考虑 Kaiming。对于很深的网络，还需要结合残差连接、归一化层和学习率共同保证训练稳定，因为仅靠初始化无法解决所有梯度传播问题。
+
+
+
+## 6 Neural Network
+
+###  神经网络搭建和参数计算
+
+####  构建神经网络模型
+
+```python
+import torch
+import torch.nn as nn  # 线性模型和初始化方法
+
+
+# todo:1-创建类继承 nn.module类
+class ModelDemo(nn.Module):
+	# todo:2-定义__init__构造方法, 构建神经网络
+	def __init__(self):
+		# todo:2-1 调用父类的__init__方法
+		super().__init__()
+		# todo:2-2 创建隐藏层和输出层  定义属性
+		# in_features: 输入特征数(上一层神经元个数)
+		# out_features: 输出特征数(当前层神经元个数)
+		self.linear1 = nn.Linear(in_features=3, out_features=3)
+		self.linear2 = nn.Linear(in_features=3, out_features=2)
+		self.output = nn.Linear(in_features=2, out_features=2)
+		# todo:2-3 对隐藏层进行参数初始化
+		# self.linear1.weight: 在类的内部调用对象属性
+		nn.init.xavier_normal_(tensor=self.linear1.weight)
+		nn.init.zeros_(tensor=self.linear1.bias)
+		nn.init.kaiming_normal_(tensor=self.linear2.weight, nonlinearity='relu')
+		nn.init.zeros_(tensor=self.linear2.bias)
+
+	# todo:3-定义前向传播方法 forward(方法名固定) 得到预测y值
+	def forward(self, x):  # x->输入样本的特征值
+		# todo:3-1 第一层计算 加权求和值计算  激活值计算
+		x = torch.sigmoid(input=self.linear1(x))
+		# todo:3-2 第二层计算
+		x = torch.relu(input=self.linear2(x))
+		# todo:3-3 输出层计算  假设多分类问题
+		# dim=-1: 按行计算, 一个样本一个样本算
+		x = torch.softmax(input=self.output(x), dim=-1)
+		# 返回预测值
+		return x
+
+
+if __name__ == '__main__':
+	# 创建神经网络模型对象
+	my_model = ModelDemo()
+```
+
+#### 计算和查看模型参数
+
+```python
+# 创建模型预测函数
+def train():
+	# todo:1-创建神经网络模型对象
+	my_model = ModelDemo()
+	print('my_model->', my_model)
+	# todo:2-构造数据集样本, 随机生成
+	data = torch.randn(size=(5, 3))
+	print('data->', data)
+	print('data.shape->', data.shape)
+	# todo:3-调用神经网络模型对象进行模型训练
+	output = my_model(data)
+	print('output->', output)
+	print('output.shape->', output.shape)
+	# todo:4-计算和查看模型参数
+	print(('====================计算和查看模型参数==================='))
+	# input_size: 样本的特征数
+	# batch_size: 批量训练的样本数
+	# summary(model=my_model, input_size=(3,), batch_size=5)
+	summary(model=my_model, input_size=(5, 3))
+	for name, param in my_model.named_parameters():
+		print('name->', name)
+		print('param->', param)
+
+
+if __name__ == '__main__':
+	train()
+```
+
+### 损失函数
+
+#### 什么是损失函数
+
+- 衡量模型参数质量的函数(评估模型)
+- 对比模型预测值和真实值差异
+- 指导通过梯度下降法计算梯度, 进行参数更新  loss.backward()
+
+####  分类任务损失函数
+
+##### 多分类任务损失函数
+
+- 适用于多分类问题
+- 计算出损失值后续结合梯度下降法和反向传播算法, 进行梯度更新
+- nn.CrossEntropyLoss()
+
+
+
+多分类任务通常使用softmax将logits转换为概率形式，所以多分类的交叉熵损失也叫做softmax损失，计算方法是：
+
+<img src="./Python基础与高阶.assets/image-20261125125347507.png" alt="image-20261125125347507" style="zoom:33%;" />
+
+其中
+
+1. y是样本x属于某个类别的真实概率，取值为0或1
+2. f(x)是样本x属于某个类别的预测值
+3. S是Softmax激活函数，将属于某一类别的预测值转化为概率值
+4. L是用来衡量真实值y和预测值f(x)之间差异性的损失结果
+
+
+
+从概率角度去看，我们是要最小化正确类别所对应的 预测概率的负对数，即最小化正确类别所对应的  -log(预测概率）
+
+
+
+<img src="./Python基础与高阶.assets/image-20261125131607745.png" alt="image-20261125131607745" style="zoom: 33%;" />
+
+
+
+
+
+
+
+```python
+"""
+案例:
+    演示 多分类任务的损失函数 -> 多分类交叉熵损失函数.
+
+损失函数介绍:
+    概述/作用:
+        就是用来衡量模型效果好坏的, 即: 衡量预测值 和 真实值之间的关系.
+    分类:
+        分类问题: 准确率, 精确率, 召回率, F1值...
+        回归问题: MSE, RMSE, MAE...
+        聚类问题: SSE, SC, CH
+
+    深度学习中, 衡量 多分类问题 用到的损失函数是: 多分类交叉熵损失函数.
+        目的:
+            最小化 正确类别所对应的预测概率 的对数 的负值.
+        公式:
+            L = -Σ(真实概率 * log(softmax(加权求和结果)))
+"""
+
+# import modules
+import torch
+import torch.nn as nn
+
+
+# 1.定义张量, 记录: 真实值(0或1)
+y_true = torch.tensor([[0, 1, 0], [0, 0, 1]], dtype=torch.float32)
+
+# 细节: 上述的输入张量, 还可以改为: 热编码处理后的值, 即: 结果.
+# 参1: 真实值的结果, 参2: 数据类型(必须是int64)
+# y_true = torch.tensor([1, 2], dtype=torch.int64)
+
+# 2. 定义张量, 记录: 模型预测值（预测概率）
+y_pred = torch.tensor([[0.1, 0.7, 0.2], [0.3, 0.1, 0.6]], dtype=torch.float32, requires_grad=True)
+
+# 3.定义损失函数.
+loss_fn = nn.CrossEntropyLoss()
+
+# 4. 计算具体的损失.
+# loss = loss_fn(y_pred, y_true).detach().numpy()      # ndarray对象
+loss = loss_fn(y_pred, y_true)                         # tensor对象
+
+print(f'loss: {loss}, type: {type(loss)}')    
+```
+
+#####  二分类任务损失函数
+
+- 适用于二分类问题
+- nn.BCEloss()
+
+<img src="./Python基础与高阶.assets/image-20261125134609410.png" alt="image-20261125134609410" style="zoom:33%;" />
+
+
+
+
+
+```python
+"""
+案例:
+    演示二分类任务损失函数, 等价于: 逻辑回归的 损失函数.
+
+二分类交叉熵损失函数:
+    公式:
+        L = -真实概率 * log(预测概率) - (1 - 真实概率) * log(1 - 预测概率)
+"""
+
+# import modules
+import torch
+import torch.nn as nn
+
+
+# 1. 定义变量, 记录: 真实值(概率)
+y_true = torch.tensor([0,1,0], dtype=torch.float32)
+
+# 2.定义变量，记录： 预测值(概率)
+y_pred = torch.tensor([0.6901,0.5459,0.2469], dtype=torch.float32,requires_grad=True)
+
+# 3. 定义损失函数
+loss_fn = nn.BCELoss()
+
+# 4. 计算损失函数
+# loss = loss_fn(y_pred, y_true) # Tensor对象
+loss = loss_fn(y_pred,y_true).detach().numpy() # ndarray对象
+
+
+
+print(f"损失值: {loss},类型: {type(loss)}")
+```
+
+
+
+#### 回归任务损失函数
+
+#####  MAE回归损失函数（L1 Loss）
+
+- Mean absolute loss(MAE) 也被称为 L1 Loss, 是以绝对误差作为距离。
+- 由于L1 Loss具有稀疏性，为了惩罚较大的值，因此常常将其作为正则项添加到其他Loss中作为约束
+- L1 Loss的最大问题是梯度在零点不平滑，导致会跳过极小值
+- 导数为-1或1, 0点位置不可导
+- 稀疏性是指一组数中，大部分元素为零，只有少量元素非零。例如，参数向量 ([0, 0, 2.5, 0, 0, -1]) 只有两个非零值，就具有稀疏性。
+  在机器学习中，如果一个模型的大部分特征权重为零，可以理解为模型主要依赖少数几个特征做预测。
+
+![image-20261125164120922](./Python基础与高阶.assets/image-20261125164120922.png)
+
+```python
+# 适用于回归任务
+# MAE:导数为-1/1 0点位置不可导,一般取0作为导数
+import torch
+import torch.nn as nn
+
+
+def dm01():
+	# 手动创建样本的真实y值
+	y_true = torch.tensor(data=[1.2, 1.5, 2.0], dtype=torch.float32)
+	print('y_true->', y_true.dtype)
+	# 手动创建样本的预测y值 -> 模型预测值
+	# 0.6901, 0.5459, 0.2469 -> sigmoid函数的激活值
+	y_pred = torch.tensor(data=[1.3, 1.7, 2.0], requires_grad=True, dtype=torch.float32)
+	# 创建回归任务MAE损失对象
+	# reduction:损失值计算的方式, 默认mean 平均损失值
+	criterion = nn.L1Loss()
+	# 调用损失对象计算损失值
+	# 预测y  真实y
+	loss = criterion(y_pred, y_true)
+	print('loss->', loss)
+	print('loss->', loss.requires_grad)
+
+
+if __name__ == '__main__':
+	dm01()
+```
+
+
+
+##### MSE损失函数(L2 Loss)
+
+- Mean Squared Loss / Quadratic Loss(MSE loss) 也被称为L2 loss, 或者欧式距离，它以误差的平方和的均值作为距离
+- L2 loss 也常常作为正则项
+- 数据集中有异常(噪声)样本, 影响结果, 误差放大, 容易产生梯度爆炸
+- 任意位置可导, 越接近底部, 导数越小, 符合梯度下降套路, 可以找到最小值
+
+![image-20261125163749000](./Python基础与高阶.assets/image-20261125163749000.png)
+
+
+
+```python
+# 适用于回归任务, 如果数据集有异常样本, 放大误差, 有可能导致梯度爆炸
+# MSE: 任意位置都可导, 越接近底部, 导数越小
+import torch
+import torch.nn as nn
+
+
+def dm01():
+	# 手动创建样本的真实y值
+	y_true = torch.tensor(data=[1.2, 1.5, 2.0], dtype=torch.float32)
+	print('y_true->', y_true.dtype)
+	# 手动创建样本的预测y值 -> 模型预测值
+	# 0.6901, 0.5459, 0.2469 -> sigmoid函数的激活值
+	y_pred = torch.tensor(data=[1.3, 1.7, 2.0], requires_grad=True, dtype=torch.float32)
+	# 创建回归任务MAE损失对象
+	# reduction:损失值计算的方式, 默认mean 平均损失值
+	criterion = nn.MSELoss()
+	# 调用损失对象计算损失值
+	# 预测y  真实y
+	loss = criterion(y_pred, y_true)
+	print('loss->', loss)
+	print('loss->', loss.requires_grad)
+
+
+if __name__ == '__main__':
+	dm01()
+```
+
+##### Smooth L1损失函数
+
+- Smooth L1是平滑后的L1
+- 中和MAE和MSE, w小于-1或w大于1使用MAE, w在[-1,1]范围内使用MSE
+- 不受异常值影响,不容易产生梯度爆炸,在任意位置可导,可以找到最小值
+- nn.SmoothL1()
+
+![image-20261125165108779](./Python基础与高阶.assets/image-20261125165108779.png)
+
+```python
+# 适用于回归任务, 不受异常值影响
+# smooth l1: 任意位置都可导, 越接近底部, 导数越小
+import torch
+import torch.nn as nn
+
+
+def dm01():
+	# 手动创建样本的真实y值
+	y_true = torch.tensor(data=[1.2, 1.5, 2.0], dtype=torch.float32)
+	print('y_true->', y_true.dtype)
+	# 手动创建样本的预测y值 -> 模型预测值
+	# 0.6901, 0.5459, 0.2469 -> sigmoid函数的激活值
+	y_pred = torch.tensor(data=[1.3, 1.7, 2.0], requires_grad=True, dtype=torch.float32)
+	# 创建回归任务smoothl1损失对象
+	# reduction:损失值计算的方式, 默认mean 平均损失值
+	criterion = nn.SmoothL1Loss()
+	# 调用损失对象计算损失值
+	# 预测y  真实y
+	loss = criterion(y_pred, y_true)
+	print('loss->', loss)
+	print('loss->', loss.requires_grad)
+
+
+if __name__ == '__main__':
+	dm01()
+```
+
+###  神经网络优化方法
+
+#### 梯度下降算法回顾
+
+- W = W - lr * grad
+- 梯度下降算法是一种寻找最优网络参数的策略, 计算每次损失值对应的梯度, 进行参数更新
+  - BGD, 使用全部样本计算梯度, 计算量大
+  - SGD, 使用全部样本中随机一个样本计算梯度, 梯度可能不合理
+  - Min-Batch, 使用一批样本计算梯度, 计算量相对小, 梯度更加合理
+- 从数学角度去看，梯度的方向是函数增长速度最快的方向，那么梯度的反方向就是函数减少最快的方向
+- 模型训练中的基础概念
+  - Batch（批次）：**是一次送入模型进行计算的一组训练样本；**
+  - Batch size（批次大小）：是每个批次中的样本数量。它使用训练集中的小部分样本对模型权重进行一次反向传播的参数更新。例如，将 1,000 条训练样本按每批 100 条划分，就得到 10 个 Batch。Batch size 会影响显存占用、计算效率以及梯度估计的稳定性。
+  - Iteration（迭代次数）：通常指一次参数更新。在常规训练中，每处理一个 Batch、完成一次前向传播和反向传播后，优化器更新一次参数，即完成一次 Iteration。
+  - Epoch(训练轮次): 使用全部数据对模型进行一次完整训练的训练轮次，因此，上述例子中，一个 Epoch 通常包含 10 次 Iteration；如果训练 5 个 Epoch，则共进行 50 次参数更新
+  - Batch_size: 使用训练集中的小部分样本对模型权重进行一次反向传播的参数更新，每次训练每批次样本数 
+  - 假设数据集有50,000个训练样本，现在选择Batch_size = 256 对模型进行训练
+    - 每个Epoch要训练的图片数量：50,000
+    - 训练集的Batch个数：(50,000 + 256 - 1) // 256 =196 
+    - 每个Epoch具有的Iteration 个数：196
+    - 10个Epoch具有的Iteration个数：1960
+
+
+
+#### 反向传播算法(BP算法，Back Propagation Algorithm)
+
+- 前向传播是数据输入进神经网络，逐层向前传输，一直运算到输出层为止
+- 反向传播利用损失函数error，从后向前，结合梯度下降算法，依次求各个参数的偏导，并进行参数更新。
+- 反向传播就是算当前损失值和参数的导数(梯度), 需要借助梯度连乘的方式
+- 结合梯度下降算法更新参数  W1 = W0 - LR * 梯度 -> W0和LR已知, 梯度根据BP算法计
+
+
+
+举例：这里对w5这个参数进行更新
+
+```
+正向传播过程：
+
+权重 w₅
+   ↓
+加权求和 netₒ₁
+   ↓
+经过 Sigmoid 得到 outₒ₁
+   ↓
+计算总误差 E_total
+```
+
+<img src="./Python基础与高阶.assets/image-20261127153711478.png" alt="image-20261127153711478" style="zoom:33%;" />
+
+
+
+
+
+链式求导法则，对W5求偏导数结果：
+
+![1737188039102](./Python基础与高阶.assets/1737188039102.png)
+
+
+
+反向求导就沿着这条路倒过来，使用**链式法则**：
+
+\[ \frac{\partial E_{\text{total}}}{\partial w_5} = \frac{\partial E_{\text{total}}}{\partial out_{o1}} \cdot \frac{\partial out_{o1}}{\partial net_{o1}} \cdot \frac{\partial net_{o1}}{\partial w_5} \]
+
+偏导数可以先理解为：**只让正在求导的那个变量变化，其他变量暂时看成常数**。
+
+**第一步：误差对输出 \(out_{o1}\) 求导**
+
+图里的总误差是：
+
+\[ E_{\text{total}} = \frac12(target_{o1}-out_{o1})^2 + \frac12(target_{o2}-out_{o2})^2 \]
+
+对 \(out_{o1}\) 求偏导时，第二项不含 \(out_{o1}\)，所以它的导数为 `0`。只需要看第一项：
+
+\[ \frac{\partial}{\partial out_{o1}} \left[\frac12(target_{o1}-out_{o1})^2\right] \]
+
+这里有两层：外层是“平方”，内层是 \(target_{o1}-out_{o1}\)。按链式法则：
+
+\[ \frac12 \underbrace{\times 2(target_{o1}-out_{o1})}_{\text{平方的导数}} \underbrace{\times(-1)}_{\text{括号内部的导数}} \]
+
+其中，括号内部对 \(out_{o1}\) 的导数是 `-1`：目标值 \(target_{o1}\) 是常数，而 \(-out_{o1}\) 的导数是 `-1`。
+
+化简后：
+
+\[ \frac{\partial E_{\text{total}}}{\partial out_{o1}} = -(target_{o1}-out_{o1}) = out_{o1}-target_{o1} \]
+
+代入：
+
+\[ 0.75136507-0.01=\boxed{0.74136507} \]
+
+
+
+**第二步：输出 \(out_{o1}\) 对输入 \(net_{o1}\) 求导**
+
+图中使用的是 Sigmoid：
+
+\[ out_{o1}=\sigma(net_{o1}) =\frac{1}{1+e^{-net_{o1}}} \]
+
+Sigmoid 有一个常用导数公式：
+
+\[ \sigma'(x)=\sigma(x)(1-\sigma(x)) \]
+
+所以直接用已经算出的输出 \(out_{o1}\)：
+
+\[ \frac{\partial out_{o1}}{\partial net_{o1}} =out_{o1}(1-out_{o1}) \]
+
+代入：
+
+\[ 0.75136507\times(1-0.75136507) \approx\boxed{0.1868156} \]
+
+
+
+**第三步：\(net_{o1}\) 对权重 \(w_5\) 求导**
+
+图中加权求和的公式是：
+
+\[ net_{o1} =w_5\,out_{h1}+w_6\,out_{h2}+b_2 \]
+
+现在只对 \(w_5\) 求偏导，其他量都看成常数。只有第一项含有 \(w_5\)：
+
+\[ \frac{\partial net_{o1}}{\partial w_5} =out_{h1}+0+0 =out_{h1} \]
+
+这和 \(\frac{d}{dx}(3x)=3\) 是一样的道理。图中：
+
+\[ \frac{\partial net_{o1}}{\partial w_5} =\boxed{0.593269992} \]
+
+
+
+**最后把三步乘起来**
+
+\[ \frac{\partial E_{\text{total}}}{\partial w_5} = 0.74136507 \times 0.1868156 \times 0.593269992 \approx \boxed{0.08217} \]
+
+这个结果是正数，表示在当前参数附近，**\(w_5\) 略微增大时，总误差会增大**。因此梯度下降会沿相反方向，稍微减小 \(w_5\)：
+
+```
+w5 = w5 - 学习率 * 0.08217
+```
+
+图中最容易卡住的 `-1`，就是第一步中括号 `target - out` 对 `out` 求导得到的；而最后的 `out_h1`，来自第三步中 `w5 * out_h1` 对 `w5` 求导。
+
+
+
+导数已经计算完毕了，接下来就是反向传播与参数更新过程
+
+<img src="./Python基础与高阶.assets/image-20261127160105772-5766469.png" alt="image-20261127160105772" style="zoom: 33%;" />
+
+
+
+
+
+#### 梯度下降优化方法
+
+> 避免遇到鞍点以及局部最小值情况
+
+#####  指数移动加权平均
+
+**指数加权移动平均**（Exponential Moving Average，简称 EMA）是一种对历史数据进行平滑的方法。它在计算当前平均值时，给近期数据更高的权重，给更早的数据更低的权重，并且权重随时间呈指数衰减。
+
+它的更新公式通常写为：
+
+\[ S_t=\beta S_{t-1}+(1-\beta)Y_t \]
+
+其中，\(Y_t\) 是当前的梯度，\(S_{t-1}\) 是上一次的平均值，\(S_t\) 是更新后的平均值，\(\beta\) 是控制平滑程度的系数，通常在 0 和 1 之间。例如，\(\beta=0.9\)、上一次平均值为 10、当前数据为 15，那么新的平均值就是 \(0.9\times10+0.1\times15=10.5\)。
+
+\(\beta\) 越大，**历史数据**的影响越持久，曲线越平滑，但对新变化的反应越慢；\(\beta\) 越小，当前数据的影响越大，反应更快，但波动也更明显。展开公式可以看到，当前值的权重是 \(1-\beta\)，前一个值的权重是 \((1-\beta)\beta\)，再之前是 \((1-\beta)\beta^2\)，所以历史越久，权重越小。
+
+- β值越大, 受当前时刻真实值越小, 一般0.9
+
+  
+
+![image-20261130123701120](./Python基础与高阶.assets/image-20261130123701120.png)
 
 
 
@@ -12045,6 +13909,318 @@ SC越接近1越好，在 k = 5处，SC = 0.55 最接近1
 
 
 
+##### 动量法(Momentum Algorithm)
+
+- 梯度计算公式：$$S_t$$ = $(1-β)g_t$ + $$βS_{t-1}$$
+- 参数更新公式：$w_t$ = $w_{t-1}$ + $αS_{t}$
+
+
+
+梯度的指数加权移动平均，就是把**当前梯度**和**之前保存的梯度平均值**按照一定比例组合。它的计算形式与普通 EMA 一样，只是这里被平均的数据是梯度：
+
+\[ v_t=\beta v_{t-1}+(1-\beta)g_t \]
+
+其中，\(g_t\) 是当前步骤的梯度，\(v_t\) 是平滑后的梯度。假设初始值 \(v_0=0\)，动量系数 \(\beta=0.9\)，连续三步的梯度分别是 \(2、4、3\)，那么计算过程是：
+
+\[ \begin{aligned} v_1&=0.9\times0+0.1\times2=0.2\\ v_2&=0.9\times0.2+0.1\times4=0.58\\ v_3&=0.9\times0.58+0.1\times3=0.822 \end{aligned} \]
+
+所以第三步的梯度虽然是 \(3\)，但平滑后的梯度是 \(0.822\)。这个结果综合了前三步的梯度，并且越近的梯度权重越高。由于这里从 \(v_0=0\) 开始，训练初期的平均值会偏向零；有些算法会对此进行**偏差修正**。
+
+如果模型参数有很多个，梯度就是向量或张量，EMA 会对其中**每个位置分别计算**。例如当前梯度是 \([2,-1]\)，历史平均梯度是 \([1,0.5]\)，当 \(\beta=0.9\) 时，新的平均梯度就是 \([1.1,0.35]\)。优化器随后可以根据这个平滑后的梯度更新参数。
+
+
+
+```python
+# 动量法计算梯度实际上计算的是当前时刻的指数移动加权平均梯度值
+import torch
+from torch import optim
+
+
+def dm01():
+	# todo: 1-初始化权重参数
+	w = torch.tensor([1.0], requires_grad=True, dtype=torch.float32)
+    # 自定义损失函数, 实际工作中调用不同任务的损失函数, 交叉熵损失/MSE损失...
+	loss = ((w ** 2) / 2.0).sum()
+	# todo: 2-创建优化器函数对象 SGD->动量法
+	# momentum: 动量法, 一般0.9或0.99
+	optimizer = optim.SGD([w], lr=0.01, momentum=0.9)
+	# todo: 3-计算梯度值
+	optimizer.zero_grad()
+	loss.sum().backward()
+	# todo: 4-更新权重参数 梯度更新
+	optimizer.step()
+	print('w.grad->', w.grad)
+    # 第二次计算
+    loss = ((w ** 2) / 2.0).sum()
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+    print('w.grad->', w.grad)
+
+
+if __name__ == '__main__':
+	dm01()
+```
+
+
+
+#####  AdaGrad(Adaptive Gradient Algorithm)
+
+- AdaGrad 通过的对不同的参数分量使用不同的学习率，AdaGrad的学习率总体会逐渐减小
+
+- 随着训练次数增加调整学习率, 开始学习率大, 后续学习率越来越小
+
+  
+
+<img src="./Python基础与高阶.assets/image-20261130164804604.png" alt="image-20261130164804604" style="zoom:33%;" />
+
+
+
+```python
+# adagrad优化方法调整学习率, 随着训练次数增加, 学习率越来越小, 一开始的学习率比较大
+import torch
+from torch import optim
+
+
+def dm01():
+	# todo: 1-初始化权重参数
+	w = torch.tensor([1.0], requires_grad=True, dtype=torch.float32)
+	loss = ((w ** 2) / 2.0).sum()
+	# todo: 2-创建优化器函数对象 Adagrad
+	optimizer = optim.Adagrad([w], lr=0.01)
+	# todo: 3-计算梯度值
+	optimizer.zero_grad()
+	loss.sum().backward()
+	# todo: 4-更新权重参数 梯度更新
+	optimizer.step()
+	print('w.grad->', w.grad, w)
+	# 第二次计算
+	loss = ((w ** 2) / 2.0).sum()
+	optimizer.zero_grad()
+	loss.backward()
+	optimizer.step()
+	print('w.grad->', w.grad, w)
+	# 第三次计算
+	loss = ((w ** 2) / 2.0).sum()
+	optimizer.zero_grad()
+	loss.backward()
+	optimizer.step()
+	print('w.grad->', w.grad, w)
+
+
+if __name__ == '__main__':
+	dm01()
+```
+
+
+
+##### RMSProp
+
+- 对adagrap优化, 使用指数移动加权平均梯度代替累加梯度
+
+
+
+<img src="./Python基础与高阶.assets/image-20261130165133790.png" alt="image-20261130165133790" style="zoom:33%;" />
+
+
+
+```python
+# rmsprop优化方法调整学习率, 对adagrad方法进行优化, 使用指数移动加权平均梯度代替历史累加梯度
+# 避免学习率过快减小, 导致后续模型收敛速度慢
+import torch
+from torch import optim
+
+
+def dm01():
+	# todo: 1-初始化权重参数
+	w = torch.tensor([1.0], requires_grad=True, dtype=torch.float32)
+	loss = ((w ** 2) / 2.0).sum()
+	# todo: 2-创建优化器函数对象  RMSprop
+	optimizer = optim.RMSprop([w], lr=0.01, alpha=0.9)
+	# todo: 3-计算梯度值
+	optimizer.zero_grad()
+	loss.sum().backward()
+	# todo: 4-更新权重参数 梯度更新
+	optimizer.step()
+	print('w.grad->', w.grad, w)
+	# 第二次计算
+	loss = ((w ** 2) / 2.0).sum()
+	optimizer.zero_grad()
+	loss.backward()
+	optimizer.step()
+	print('w.grad->', w.grad, w)
+	# 第三次计算
+	loss = ((w ** 2) / 2.0).sum()
+	optimizer.zero_grad()
+	loss.backward()
+	optimizer.step()
+	print('w.grad->', w.grad, w)
+
+
+if __name__ == '__main__':
+	dm01()
+```
+
+##### Adam
+
+- 修正梯度和学习
+
+**Adam（Adaptive Moment Estimation，自适应矩估计）**是一种常用的神经网络优化算法。它根据当前梯度和历史梯度，为每个参数计算更新方向和步长。它主要维护两份信息：梯度的指数加权移动平均，以及梯度平方的指数加权移动平均。
+
+假设当前参数为 \(\theta\)，第 \(t\) 步的梯度为 \(g_t\)。Adam 首先计算**一阶矩估计** \(m_t\)，也就是梯度的指数加权移动平均，用于反映梯度的近期变化方向：
+
+\[ m_t=\beta_1m_{t-1}+(1-\beta_1)g_t \]
+
+接着计算**二阶矩估计** \(v_t\)，也就是梯度平方的指数加权移动平均，用于反映近期梯度的大小。这里的 \(v_t\) 不再是前面讲 Momentum 时的平均梯度：
+
+\[ v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2 \]
+
+由于 \(m_0\) 和 \(v_0\) 通常初始化为零，训练初期计算出的值会偏向零，因此 Adam 会进行**偏差修正**：
+
+\[ \hat m_t=\frac{m_t}{1-\beta_1^t}, \qquad \hat v_t=\frac{v_t}{1-\beta_2^t} \]
+
+最后，Adam 利用修正后的一阶矩和二阶矩更新参数：
+
+\[ \theta_t=\theta_{t-1}-\eta\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon} \]
+
+其中，\(\eta\) 是学习率，\(\epsilon\) 是防止分母为零的小数。从公式可以看出，\(\hat m_t\) 影响更新方向，而分母会根据梯度的历史尺度调整更新幅度。模型中的每个参数都有自己的矩估计，因此更新幅度可以不同。
+
+直观地说，Adam 同时参考了**梯度往哪个方向变化**以及**梯度通常有多大**。它通常收敛较快，对学习率的选择相对没那么敏感，但仍然需要调参；在实际任务中，也可以与 SGD 等优化器比较验证集表现。
+
+
+
+<img src="./Python基础与高阶.assets/image-20261130174130627.png" alt="image-20261130174130627" style="zoom:33%;" />
+
+
+
+
+
+```python
+# adam既优化学习率又优化梯度  adam=rmsprop+momentum
+import torch
+from torch import optim
+
+
+def dm01():
+	# todo: 1-初始化权重参数
+	w = torch.tensor([1.0], requires_grad=True, dtype=torch.float32)
+	loss = ((w ** 2) / 2.0).sum()
+	# todo: 2-创建优化器函数对象
+	# betas: 两个β值, 接收元组类型
+	optimizer = optim.Adam([w], lr=0.01, betas=(0.9, 0.99))
+	# todo: 3-计算梯度值
+	optimizer.zero_grad()
+	loss.sum().backward()
+	# todo: 4-更新权重参数 梯度更新
+	optimizer.step()
+	print('w.grad->', w.grad, w)
+	# 第二次计算
+	loss = ((w ** 2) / 2.0).sum()
+	optimizer.zero_grad()
+	loss.backward()
+	optimizer.step()
+	print('w.grad->', w.grad, w)
+	# 第三次计算
+	loss = ((w ** 2) / 2.0).sum()
+	optimizer.zero_grad()
+	loss.backward()
+	optimizer.step()
+	print('w.grad->', w.grad, w)
+
+
+if __name__ == '__main__':
+	dm01()
+```
+
+
+
+
+
+#####  总结：如何选择梯度下降优化方法
+
+- SGD和momentum适用于简单任务或浅层神经网络模型
+- Adam适用于复杂任务或数据量大
+- AdaGrad和RMSprop适用于文本数据处理 nlp
+
+![image-20261201130539180](./Python基础与高阶.assets/image-20261201130539180.png)
+
+
+
+
+
+#### 学习率衰减优化方法
+
+#####  为什么进行学习率优化
+
+- 根据模型训练次数, 手动调整学习率, 使模型前期收敛速度快, 后期收敛速度慢
+
+#####  等间隔学习率衰减
+
+```python
+# 等间隔:指定训练次数后修改学习率  lr=lr*gamma
+import torch
+from torch import optim
+import matplotlib.pyplot as plt
+
+
+def dm01():
+	# todo: 1-初始化参数
+	# lr epoch iteration
+	lr = 0.1
+	epoch = 200
+	iteration = 10
+	# todo: 2-创建数据集
+	# y_true x w
+	y_true = torch.tensor([0])
+	x = torch.tensor([1.0], dtype=torch.float32)
+	w = torch.tensor([1.0], requires_grad=True, dtype=torch.float32)
+	# todo: 3-创建优化器对象 动量法
+	optimizer = optim.SGD(params=[w], lr=lr, momentum=0.9)
+	# todo: 4-创建等间隔学习率衰减对象
+	# optimizer: 优化器对象
+	# step_size: 间隔, 指定训练次数后修改学习率
+	# gamma: 衰减系数 默认0.1
+	scheduer = optim.lr_scheduler.StepLR(optimizer=optimizer, step_size=50, gamma=0.5)
+	# todo: 5-创建两个列表, 收集训练次数, 收集每次训练lr
+	lr_list, epoch_list = [], []
+	# todo: 6-循环遍历训练次数
+	for i in range(epoch):
+		# todo: 7-获取每次训练的次数和lr保存到列表中
+		# scheduer.get_last_lr(): 获取最后lr
+		lr_list.append(scheduer.get_last_lr())
+		epoch_list.append(i)
+		# todo: 8-循环遍历, batch计算
+		for batch in range(iteration):
+			# 先算预测y值 wx, 计算损失值 (wx-y_true)**2
+			y_pred = w * x
+			loss = (y_pred - y_true) ** 2
+			# 梯度清零
+			optimizer.zero_grad()
+			# 梯度计算
+			loss.backward()
+			# 参数更新
+			optimizer.step()
+		# todo: 9-更新下一次训练的学习率
+		scheduer.step()
+	print('lr_list->', lr_list)
+
+	plt.plot(epoch_list, lr_list)
+  plt.xlabel('Epoch')
+  plt.ylabel('Learning Rate')
+  plt.title('Learning Rate Decay')
+  plt.legend(['Learning Rate'])
+  plt.show()
+
+
+if __name__ == '__main__':
+	dm01()
+```
+
+
+
+结果图：
+
+<img src="./Python基础与高阶.assets/image-20261201141634265.png" alt="image-20261201141634265" style="zoom:33%;" />
 
 
 
@@ -12052,8 +14228,2172 @@ SC越接近1越好，在 k = 5处，SC = 0.55 最接近1
 
 
 
+##### 指定间隔学习率衰减
+
+- 前期模型训练设置比较多次数学习率更大, 中期设置相对少训练次数学习率小一些, 后期设置更少训练次数学习率更小一些
+
+  ```python
+  # 指定间隔: 通过步长列表指定训练次数后修改学习率  lr=lr*gamma
+  import torch
+  from torch import optim
+  import matplotlib.pyplot as plt
+  
+  
+  def dm01():
+  	# todo: 1-初始化参数
+  	# lr epoch iteration
+  	lr = 0.1
+  	epoch = 200
+  	iteration = 10
+  	# todo: 2-创建数据集
+  	# y_true x w
+  	y_true = torch.tensor([0])
+  	x = torch.tensor([1.0], dtype=torch.float32)
+  	w = torch.tensor([1.0], requires_grad=True, dtype=torch.float32)
+  	# todo: 3-创建优化器对象 动量法
+  	optimizer = optim.SGD(params=[w], lr=lr, momentum=0.9)
+  	# todo: 4-创建等间隔学习率衰减对象
+  	# optimizer: 优化器对象
+  	# milestones: 指定间隔列表, 指定训练次数后修改学习率
+  	# gamma: 衰减系数 默认0.1
+  	scheduer = optim.lr_scheduler.MultiStepLR(optimizer=optimizer, milestones=[50, 100, 160], gamma=0.5, last_epoch=-1)
+  	# todo: 5-创建两个列表, 收集训练次数, 收集每次训练lr
+  	lr_list, epoch_list = [], []
+  	# todo: 6-循环遍历训练次数
+  	for i in range(epoch):
+  		# todo: 7-获取每次训练的次数和lr保存到列表中
+  		# scheduer.get_last_lr(): 获取最后lr
+  		lr_list.append(scheduer.get_last_lr())
+  		epoch_list.append(i)
+  		# todo: 8-循环遍历, batch计算
+  		for batch in range(iteration):
+  			# 先算预测y值 wx, 计算损失值 (wx-y_true)**2
+  			y_pred = w * x
+  			loss = (y_pred - y_true) ** 2
+  			# 梯度清零
+  			optimizer.zero_grad()
+  			# 梯度计算
+  			loss.backward()
+  			# 参数更新
+  			optimizer.step()
+  		# todo: 9-更新下一次训练的学习率
+  		scheduer.step()
+  	print('lr_list->', lr_list)
+  
+    plt.plot(epoch_list, lr_list)
+      plt.xlabel('Epoch')
+      plt.ylabel('Learning Rate')
+      plt.title('Learning Rate Decay')
+      plt.legend(['Learning Rate'])
+      plt.show()
+  
+  
+  if __name__ == '__main__':
+  	dm01()
+  ```
 
 
+
+结果图：
+
+<img src="./Python基础与高阶.assets/image-20261201212755067.png" alt="image-20261201212755067" style="zoom:33%;" />
+
+
+
+
+
+##### 按指数学习率衰减
+
+- 根据指数衰减, lr=$$lr * gamma^{epoch}$$ 
+
+- 更符合梯度下降规律, 前期下降快, 中期缓慢, 后期更慢
+
+  ```python
+  # 指数间隔: 前期学习率衰减快, 中期慢, 后期更慢  lr=lr * gamma**epoch
+  import torch
+  from torch import optim
+  import matplotlib.pyplot as plt
+  
+  
+  def dm01():
+  	# todo: 1-初始化参数
+  	# lr epoch iteration
+  	lr = 0.1
+  	epoch = 200
+  	iteration = 10
+  	# todo: 2-创建数据集
+  	# y_true x w
+  	y_true = torch.tensor([0])
+  	x = torch.tensor([1.0], dtype=torch.float32)
+  	w = torch.tensor([1.0], requires_grad=True, dtype=torch.float32)
+  	# todo: 3-创建优化器对象 动量法
+  	optimizer = optim.SGD(params=[w], lr=lr, momentum=0.9)
+  	# todo: 4-创建等间隔学习率衰减对象
+  	# optimizer: 优化器对象
+  	# gamma: 衰减系数 设置大一些, 初始指数大
+  	scheduer = optim.lr_scheduler.ExponentialLR(optimizer=optimizer, gamma=0.9)
+  	# todo: 5-创建两个列表, 收集训练次数, 收集每次训练lr
+  	lr_list, epoch_list = [], []
+  	# todo: 6-循环遍历训练次数
+  	for i in range(epoch):
+  		# todo: 7-获取每次训练的次数和lr保存到列表中
+  		# scheduer.get_last_lr(): 获取最后lr
+  		lr_list.append(scheduer.get_last_lr())
+  		epoch_list.append(i)
+  		# todo: 8-循环遍历, batch计算
+  		for batch in range(iteration):
+  			# 先算预测y值 wx, 计算损失值 (wx-y_true)**2
+  			y_pred = w * x
+  			loss = (y_pred - y_true) ** 2
+  			# 梯度清零
+  			optimizer.zero_grad()
+  			# 梯度计算
+  			loss.backward()
+  			# 参数更新
+  			optimizer.step()
+  		# todo: 9-更新下一次训练的学习率
+  		scheduer.step()
+  	print('lr_list->', lr_list)
+  
+  	plt.plot(epoch_list, lr_list)
+  	plt.xlabel("Epoch")
+  	plt.ylabel("Learning rate")
+  	plt.legend()
+  	plt.show()
+  
+  
+  if __name__ == '__main__':
+  	dm01()
+  ```
+
+
+
+结果图：
+
+<img src="./Python基础与高阶.assets/image-20261201213501772.png" alt="image-20261201213501772" style="zoom:33%;" />
+
+
+
+
+
+#####  如何选择学习率衰减方法
+
+- 优先选择指数学习率衰减方法
+- 根据经验设置间隔选择指定间隔学习率衰减方法
+- 简单模型选择等间隔学习率衰减方法
+
+
+
+
+
+### 正则化方法
+
+####  什么是正则化
+
+![image-20261202124242970](./Python基础与高阶.assets/image-20261202124242970.png)
+
+- 在设计机器学习算法时希望在新样本上的泛化能力强。许多机器学习算法都采用相关的策略来减小测试误差，这些策略被统称为正则化
+- 神经网络强大的表示能力经常遇到过拟合，所以需要使用不同形式的正则化策略
+- 目前在深度学习中使用较多的策略有范数惩罚，DropOut，特殊的网络层等，接下来我们对其进行详细的介绍
+
+####  Dropout正则化
+
+在训练深层神经网络时，由于模型参数较多，在数据量不足的情况下，很容易过拟合。Dropout（中文翻译成随机失活）是一个简单有效的正则化方法。
+
+![image-20261202124301828](./Python基础与高阶.assets/image-20261202124301828.png)
+
+- 在训练过程中，Dropout的实现是**让神经元以超参数p（丢弃概率）的概率停止工作或者激活被置为0,未被置为0的进行缩放，缩放比例为1/(1-p)**。训练过程可以认为是对完整的神经网络的一些子集进行训练，每次基于输入数据只更新子网络的参数
+- 在实际应用中，Dropout参数p的概率通常取值在0.2到0.5之间
+  - 对于较小的模型或较复杂的任务，丢弃率可以选择0.3或更小
+  - 对于非常深的网络，较大的丢弃率（如0.5或0.6）可能会有效防止过拟合
+  - 实际应用中，通常会在全连接层（激活函数后）之后添加Dropout层
+- **在测试过程中，随机失活不起作用**
+  - 在测试阶段，使用所有的神经元进行预测，以获得更稳定的结果
+  - 直接使用训练好的模型进行测试，由于所有的神经元都参与计算，输出的期望值会比训练阶段高。测试阶段的期望输出是 E[x_test] = x
+  - 测试/推理模式：==model.eval()==
+- **缩放的必要性**
+  - 在训练阶段，将参与计算的神经元的输出除以(1-p)
+  - 经过Dropout后的期望输出变为 E[x_dropout] = [(1-p) * x] / (1-p) = x，与测试阶段的期望输出一致
+  - 训练模型：==model.train()==
+
+我们通过一段代码观察下dropout的效果：
+
+```python
+import torch
+import torch.nn as nn
+
+def test():
+    # 初始化随机失活层
+    dropout = nn.Dropout(p=0.4)
+    # 初始化输入数据:表示某一层的weight信息
+    inputs = torch.randint(0, 10, size=[1, 4]).float()
+    layer = nn.Linear(4,5)
+    y = layer(inputs)
+	y = torch.relu(y)
+    print("未失活FC层的输出结果：\n", y)
+    y =  dropout(y)
+    print("失活后FC层的输出结果：\n", y)
+```
+
+**输出结果：**
+
+```python
+未失活FC层的输出结果：
+ tensor([[0.0000, 1.8033, 1.4608, 4.5189, 6.9116]], grad_fn=<ReluBackward0>)
+失活后FC层的输出结果：
+ tensor([[0.0000,  3.0055,  2.4346,  7.5315, 11.5193]], grad_fn=<MulBackward0>)
+```
+
+上述代码将Dropout层的丢弃概率p设置为0.4，此时经过Dropout层计算的张量中就出现了很多0, 未变为0的按照（1/(1-0.4)）进行处理。
+
+
+
+#### 批量归一正则化(Batch Normalization)
+
+在神经网络的训练过程中，流经网络的数据都是一个batch，每个batch之间的数据分布变化非常剧烈，==这就使得网络参数频繁的进行大的调整以适应流经网络的不同分布的数据==，给模型训练带来非常大的不稳定性，使得模型难以收敛。**如果我们对每一个batch的数据进行标准化之后，数据分布就变得稳定，参数的梯度变化也变得稳定，有助于加快模型的收敛。**
+
+**批量归一化（Batch Normalization，简称 BN）**是神经网络中用于调整中间特征分布的一种方法。它通常对一个批次中的特征进行标准化，使数值处于更容易训练的范围，再通过可学习的参数调整结果。这样可以帮助训练更加稳定，并在很多情况下加快收敛。
+
+**通过标准化每一层的输入，使其均值接近0，方差接近1，数据分布更均匀，模型收敛更快，,从而加速训练并提高泛化能力。**
+
+![image-20261202124315509](./Python基础与高阶.assets/image-20261202124315509.png)
+
+先对数据标准化，再对数据重构（缩放+平移），写成公式如下所示：
+
+<img src="./Python基础与高阶.assets/image-20261202124326452.png" alt="image-20261202124326452" style="zoom:50%;" />
+
+λ和β是可学习的参数，它相当于对标准化后的值做了一个**线性变换**，**λ为系数，β为偏置；**
+
+eps 通常指为 1e-5，避免分母为 0；
+
+E(x) 表示变量的均值；
+
+Var(x) 表示变量的方差；
+
+
+
+以一层中的某个特征为例，BN 先计算当前批次中这个特征的均值 \(\mu_B\) 和方差 \(\sigma_B^2\)，然后将每个值减去均值、除以标准差，得到标准化结果：
+
+\[ \hat{x}_i=\frac{x_i-\mu_B}{\sqrt{\sigma_B^2+\epsilon}} \]
+
+这里的 \(\epsilon\) 是一个很小的数，用于防止分母为零。接着，BN 使用两个可学习的参数进行缩放和平移：
+
+\[ y_i=\gamma\hat{x}_i+\beta \]
+
+其中，\(\gamma\) 控制缩放，\(\beta\) 控制平移。它们让模型能够根据任务需要**调整特征的分布**，而不是始终把输出固定在均值为 0、方差为 1 的状态。
+
+举个例子，假设一个批次中某个特征的值是 \([1,2,3]\)，均值为 \(2\)，方差为 \(2/3\)。暂时忽略 \(\epsilon\)，标准化后大约是 \([-1.22,0,1.22]\)。这组数保留了原来的大小顺序，但整体尺度发生了变化。
+
+BN 在**训练和推理时使用的统计量通常不同**：训练时使用当前批次的均值和方差，并维护运行统计量；推理时通常使用训练期间积累的运行统计量。因此，训练时 Batch size 过小可能使统计量不稳定。在卷积网络中，BN 通常对每个通道，结合批次和空间位置计算统计量。
+
+
+
+**Batch Normalization:**
+
+**批量归一化的步骤如下：**
+
+![image-20261202124345721](./Python基础与高阶.assets/image-20261202124345721.png)
+
+
+**批量归一化的作用：**
+
+- **减少内部协方差偏移：**通过对每层的输入进行标准化，减少了输入数据分布的变化，从而加速了训练过程，并使得网络在训练过程中更加稳定。
+
+- **加速训练：**
+  - 在没有批量归一化的情况下，神经网络的训练通常会很慢，尤其是深度网络。因为在每层的训练过程中，输入数据的分布（特别是前几层）会不断变化，这会导致网络学习速度缓慢。
+  - 批量归一化通过确保每层的输入数据在训练时分布稳定，有效减少了这种变化，从而加速了训练过程。
+
+- **起到正则化作用：**批量归一化可以视作一种正则化方法，因为它引入了对训练样本的噪声（不同批次的统计信息不同，批次较小的均值和方差估计会更加不准确），使得模型不容易依赖特定的输入特征，从而起到一定的正则化效果，减少了对其他正则化技术（如Dropout）的需求。
+
+- **提升泛化能力：**由于其正则化效果，批量归一化能帮助网络在测试集上取得更好的性能。
+
+
+==**批量归一化层在计算机视觉领域使用较多**==
+
+**Batch Normalization 的使用步骤：**
+
+1. **在网络层后添加 BN 层：**
+   - 通常，BN 层会添加在卷积层 (Conv2d) 或全连接层 (Linear) 之后，**激活函数之前**。
+   - 例如：Conv2d -> BN -> ReLU 或者 Linear -> BN -> ReLU。
+2. **训练时：**==model.train()==
+   - BN 层会计算当前批次的均值 $$μ$$ 和方差 $$σ²$$。
+   - 然后，利用这两个统计量对当前批次的数据进行规范化。
+   - 规范化后的数据会被缩放 $$γ$$ 和平移 $$β$$。
+   - 同时，BN 层还会维护一个**全局均值**和**全局方差**的移动平均值，用于推理阶段。
+3. **推理时：**==model.eval()==
+   - 推理时，不会再使用当前批次的均值和方差，而是使用训练阶段计算的**全局均值**和**全局方差**。
+   - 同样，规范化后的数据会被缩放 $$γ$$ 和平移 $$β$$。
+
+```python
+import torch
+import torch.nn as nn
+
+"""
+BatchNorm1d：主要应用于全连接层或处理一维数据的网络，例如文本处理。它接收形状为 (N, num_features) 的张量作为输入。
+BatchNorm2d：主要应用于卷积神经网络，处理二维图像数据或特征图。它接收形状为 (N, C, H, W) 的张量作为输入。
+BatchNorm3d：主要用于三维卷积神经网络 (3D CNN)，处理三维数据，例如视频或医学图像。它接收形状为 (N, C, D, H, W) 的张量作为输入。
+"""
+    
+def tes01():
+    # 创建测试样本, 假设是经过卷积层(Conv2d)处理后的特征图
+    # (N, C, H, W): 一张图, 两个通道, 每个通道3行4列
+    # 可以创建1个样本, 图像的BN是对每个通道的特征图(行列数据)进行标准化
+    input_2d = torch.randn(size=(1, 2, 3, 4))
+    print("input-->", input_2d)
+    # num_features：输入特征数
+    # eps：非常小的浮点数，防止除以0的错误
+    # momentum：动量系数
+    # affine：默认为True，γ和β被使用，让BN层更加灵活
+    bn2d = nn.BatchNorm2d(num_features=2, eps=1e-05, momentum=0.1, affine=True) 
+    output = bn2d(input_2d)
+    print("output-->", output)
+    print(output.size())
+
+    print(bn2d.weight)
+    print(bn2d.bias)  
+
+def tes02():
+    # 创建测试样本
+    # 2个样本, 1个特征
+    # 不能创建1个样本, 无法统计均值和方差
+    input_1d = torch.randn(size=(2, 2)) 
+    # 创建线性层对象
+    linear1 = nn.Linear(in_features=2, out_features=3)
+    # 创建BN层对象
+    # num_features：输入特征数
+	bn1d = nn.BatchNorm1d(num_features=3)  # 20 output features
+	output_1d = linear1(input_1d)
+    # 进行批量归一化
+	output = bn1d(output_1d) 
+    print("output-->", output)
+    print(output.size()) # (32, 20)
+```
+
+**输出结果：**
+
+```python
+test01:
+input_2d--> tensor([[[[-0.2751, -1.2183, -0.5106, -0.1540],
+          [-0.4585, -0.5989, -0.6063,  0.5986],
+          [-0.4745,  0.1496, -1.1266, -1.2377]],
+
+         [[ 0.2580,  1.2065,  1.4598,  0.8387],
+          [-0.4586,  0.8938, -0.3328,  0.1192],
+          [-0.3265, -0.6263,  0.0419, -1.2231]]]])
+output--> tensor([[[[ 0.4164, -1.3889, -0.0343,  0.6484],
+          [ 0.0655, -0.2032, -0.2175,  2.0889],
+          [ 0.0349,  1.2294, -1.2134, -1.4262]],
+
+         [[ 0.1340,  1.3582,  1.6853,  0.8835],
+          [-0.7910,  0.9546, -0.6287, -0.0452],
+          [-0.6205, -1.0075, -0.1449, -1.7779]]]],
+       grad_fn=<NativeBatchNormBackward0>)
+torch.Size([1, 2, 3, 4])
+Parameter containing:
+tensor([1., 1.], requires_grad=True)
+Parameter containing:
+tensor([0., 0.], requires_grad=True)
+
+test02:
+output--> tensor([[-0.9998,  1.0000,  1.0000],
+        [ 0.9998, -1.0000, -1.0000]], grad_fn=<NativeBatchNormBackward0>)
+torch.Size([2, 3])
+```
+
+
+
+
+
+
+
+### 手机价格分类案例
+
+#### 案例需求分析
+
+小明创办了一家手机公司，他不知道如何估算手机产品的价格。为了解决这个问题，他收集了多家公司的手机销售数据。该数据为二手手机的各个性能的数据，最后根据这些性能得到4个价格区间，作为这些二手手机售出的价格区间。主要包括
+
+<img src="./Python基础与高阶.assets/image-20261207150546518.png" alt="image-20261207150546518" style="zoom:33%;" />
+
+我们需要帮助小明找出手机的功能（例如：RAM等）与其售价之间的某种关系。我们可以使用机器学习的方法来解决这个问题，也可以构建一个全连接的网络。
+需要注意的是: 在这个问题中，我们不需要预测实际价格，而是一个价格范围，它的范围使用 0、1、2、3 来表示，所以该问题也是一个分类问题。接下来我们还是按照四个步骤来完成这个任务：
+
+- 准备训练集数据
+- 构建要使用的模型
+- 模型训练
+- 模型预测评估
+
+
+
+#### 构建数据集
+
+数据共有 2000 条, 其中 1600 条数据作为训练集, 400 条数据用作测试集。 我们使用 sklearn 的数据集划分工作来完成。并使用 PyTorch 的 TensorDataset 来将数据集构建为 Dataset 对象，方便构造数据集加载对象。
+
+```python
+# import modules
+import torch                                            # PyTorch计算框架
+from torch.utils.data import TensorDataset              # 张量数据集对象
+from torch.utils.data import DataLoader                 # 数据加载器对象
+import torch.nn as nn                                   # 构建神经网络
+import torch.optim as optim                             # 优化器模块
+from sklearn.datasets import make_regression            # 生成回归数据集
+from sklearn.model_selection import train_test_split    # 数据集划分
+import matplotlib.pyplot as plt                         # 绘图模块
+import numpy as np                                      # 数组计算(模块)
+import pandas as pd                                     # 数据处理模块
+import time                                             # 时间模块
+from torchsummary import summary                        # 模型结构可视化(计算模型参数的)
+
+# todo 1. 定义函数，构建：数据集
+def create_dataset():
+    # 1. 加载csv文件数据集
+    data = pd.read_csv('./data/手机价格预测.csv')
+    print(f'data.head: {data.head()}')
+    print(f'data.shape: {data.shape}')      # (2000, 21)
+
+    # 2. 获取x特征数据 和 y标签数据集
+    x,y = data.iloc[:,:-1], data.iloc[:,-1]
+
+    # 3. 将x特征数据集转为浮点型
+    x = x.astype(np.float32)
+    # print(f'x.head: {x.head()}')
+    # print(f'y.head: {y.head()}')
+
+    # 4. 划分训练集和测试集
+    # 划分完之后是dataframe对象
+
+    x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=42)
+    print(type(x_train))# <class 'pandas.core.frame.DataFrame'>
+    print(type(x_train.values)) # <class 'numpy.ndarray'>
+
+    # 5. 将上述数据封装成Tensor张量，即df对象 -> numpy数组 -> Tensor张量。后续是Tensor张量->TensorDataset对象->DataLoader对象
+    # 参1:训练集的的特征数据->numpy数组->Tensor张量(x_train->x_train.values->torch.tensor(x_train.values))
+    # 参2:训练集的标签数据->numpy数组->Tensor张量
+    train_dataset = TensorDataset(torch.tensor(x_train.values), torch.tensor(y_train.values))
+    test_dataset = TensorDataset(torch.tensor(x_test.values), torch.tensor(y_test.values))
+    print(train_dataset)
+
+    # 6. 返回训练集，测试集，特征数(20)，类别数(4)
+    return train_dataset,test_dataset,x_train.shape[1],len(y_train.unique())
+
+```
+
+输出结果为：
+
+```python
+输入特征数： 20 
+分类个数： 4
+```
+
+
+
+#### 构建分类网络模型
+
+构建全连接神经网络来进行手机价格分类，该网络主要由三个线性层来构建，使用relu激活函数。
+网络共有 3 个全连接层, 具体信息如下:
+第一层: 输入为维度为 20, 输出维度为: 128
+第二层: 输入为维度为 128, 输出维度为: 256
+第三层: 输入为维度为 256, 输出维度为: 4
+
+```python
+class PhonePriceModel(nn.Module):
+    # 2.1 初始化方法：初始化父类成员，搭建神经网络
+    def __init__(self,input_dim,output_dim):
+        # 1. 初始化父类成员
+        super().__init__()
+        # 2. 搭建神经网络
+        # 2.1 定义输入层 -> 隐藏层1
+        self.fc1 = nn.Linear(input_dim, 128) # 输入层 -> 隐藏层1
+        # 2.2 定义隐藏层1 -> 隐藏层
+        self.fc2 = nn.Linear(128, 256)        # 隐藏层1 -> 隐藏层2
+        # 2.3 定义隐藏层2 -> 输出层
+        self.output = nn.Linear(256, output_dim) # 隐藏层2 -> 输出层
+
+    # todo 2.2 定义前向传播方法
+    def forward(self, x):
+        # 1. 输入层 -> 隐藏层1(加权求和 + 激活函数)
+        x = torch.relu(self.fc1(x)) # 加权求和+激活函数
+
+        # 2. 隐藏层1 -> 隐藏层2(加权求和 + 激活函数)
+        x = torch.relu(self.fc2(x))  # 加权求和+激活函数
+
+        # 3. 隐藏层2 -> 输出层（加权求和+激活函数）
+        # x = torch.softmax(self.output(x),dim=1) # 正常应该是这样写
+        x = self.output(x) # 一会训练的时候会用CrossEntropyLoss()，它包含softmax()动作，所以这里省略不写
+
+        # 4. 返回输出层的结果
+        return x
+```
+
+
+
+<img src="./Python基础与高阶.assets/image-20261211161331225.png" alt="image-20261211161331225" style="zoom: 50%;" />
+
+
+
+#### 模型训练
+
+网络编写完成之后，我们需要编写训练函数。所谓的训练函数，指的是输入数据读取、送入网络、计算损失、更新参数的流程，该流程较为固定。我们使用的是多分类交叉生损失函数、使用 SGD 优化方法。最终，将训练好的模型持久化到磁盘中。
+
+```python
+def train_model(train_dataset,input_dim,output_dim):
+    """
+    具体的模型训练动作, 且: 分轮分批次做训练.
+    :param train_dataset: 训练集的数据集对象.
+    :param input_dim: 输入维度(即: 每条样本都有20列特征)
+    :param output_dim: 输出维度(即: 4个类别)
+    :return:
+    """
+    # 1. 创建数据加载器对象, 可以分批次获取数据.
+    # 参1: 数据集对象, 参2: 批次大小, 参3: 是否打乱数据(训练集打乱, 测试集不打乱).
+    train_loader = DataLoader(train_dataset, batch_size=16, shuffle=True)
+
+    # 2. 创建模型对象
+    model = PhonePriceModel(input_dim, output_dim)
+
+    # 3. 定义损失函数对象
+    criterion = nn.CrossEntropyLoss() # 多分类交叉熵损失函数
+
+    # 4. 定义优化器对象
+    optimizer = optim.Adam(model.parameters(), lr=0.001) # Adam优化器
+
+    # 5.定义变量，记录训练的总轮数
+    epochs = 200 # 总轮数
+
+    # 6. 具体的训练过程.
+    for epoch in range(epochs):
+        # 6.1 如下是 每轮 具体的训练过程. 定义变量, 记录: 本轮的总损失(各批次平均损失和), 本轮的批次数, 本轮开始训练的时间.
+        total_loss, batch_num, start = 0.0, 0, time.time()
+
+        # 6.2 本轮, 各批次训练过程, 即: 从数据加载器对象中, 逐批获取数据, 然后 一批次一批次训练.
+        for x, y in train_loader:           # 我们设置的是: 16条/批
+            # 6.2.1 切换模式为: 训练模式.
+            model.train()
+            # 6.2.2 模型预测.
+            y_pred = model(x)
+            # 6.2.3 计算损失.
+            loss = criterion(y_pred, y.long())      # loss = 本批次的 平均损失.
+            # 6.2.4 梯度清零 + 反向传播 + 优化器更新参数.
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
+            # 6.2.5 记录: 本批次的损失 和 批次数.
+            total_loss += loss.item()               # total_loss = 本轮第1批的平均损失 + 本轮第2批的平均损失 + ... + 本轮第n批的平均损失.
+            batch_num += 1                          # batch_num =   1               +      1          + ... + 1
+
+        # 6.3 走到这里, 说明本轮训练结束, 打印训练结果.
+        print(f'epoch: {epoch + 1}, 本轮的平均损失: {total_loss / batch_num:.4f}, 训练时间: {time.time() - start:.2f}s')
+
+    # 7. 模型保存.
+    print(model.state_dict())
+    # 参1: 模型对象(的参数),  参2: 模型的保存路径.
+    torch.save(model.state_dict(), './model/手机价格预测.pth')
+    print(f'模型训练并保存成功!')
+```
+
+
+
+<img src="./Python基础与高阶.assets/image-20261211161517881.png" alt="image-20261211161517881" style="zoom:50%;" />
+
+
+
+#### 模型预测评估
+
+使用训练好的模型，对未知的样本的进行预测的过程。我们这里使用前面单独划分出来的验证集来进行评估。
+
+```python
+def evaluate_model(test_dataset,input_dim,output_dim):
+    """
+    具体的模型预测动作.
+    :param test_dataset: 测试集的数据集对象.
+    :param input_dim: 输入维度(即: 每条样本都有20列特征)
+    :param output_dim: 输出维度(即: 4个类别)
+    :return:
+    """
+    # 1. 创建数据加载器对象, 可以分批次获取数据.
+    # 参1: 数据集对象, 参2: 批次大小, 参3: 是否打乱数据(训练集打乱, 测试集不打乱).
+    test_loader = DataLoader(test_dataset, batch_size=8, shuffle=False)
+    # 2. 创建模型对象
+    model = PhonePriceModel(input_dim, output_dim)
+    # 3. 加载模型参数
+    model.load_state_dict(torch.load('./model/手机价格预测.pth'))
+    # 4. 定义变量，记录: 预测的样本数
+    correct = 0
+    # 5. 具体的每批次预测过程.
+    for x,y in test_loader:
+        # 5.1 切换模式为: 测试模式.
+        model.eval()
+        # 5.2 模型预测->预测的不是直接分类的结果，而是：该样本属于每个分类的概率
+        output = model(x)
+        print(output) # 模型预测每个类别的分数
+
+        # dim表示沿哪个维度计算 softmax，该维度上每组结果的和为 1
+        y_pred = torch.softmax(output, dim=1) # 预测的不是直接分类的结果，而是：该样本属于每个分类的概率
+        # print(y_pred)
+
+        # 5.3 从预测的概率(分值)中，获取：最大概率对应的分类
+        y_pred = torch.argmax(y_pred, dim=1) # 逐行获取最大概率对应的分类
+        print(f'y_pred: {y_pred}')
+
+        # 5.4 查看样本是否预测正确, 并记录: 正确的样本数.
+        print(f'正确样本: {y}')             # 假设: tensor([1, 3, 2, 1, 1, 1, 0, 2])
+        print(f'预测样本: {y_pred}')        # 假设: tensor([1, 3, 2, 1, 2, 2, 0, 1])
+        print(f'预测结果: {y_pred == y}')   # tensor([ True,  True,  True,  True, False, False,  True, False])
+        print(f'预测正确的样本数: {(y_pred == y).sum()}')       # 预测正确的样本数: 5
+        correct += (y_pred == y).sum()                       # 累加预测正确的样本数
+
+    # 6. 打印最终的预测准确率
+    print(f"预测正确的样本数: {correct}, 模型在测试集上的准确率: {correct / len(test_dataset):.4f}")
+
+```
+
+
+
+<img src="./Python基础与高阶.assets/image-20261211161624669.png" alt="image-20261211161624669" style="zoom:33%;" />
+
+
+
+## 7 Convolutional Neural Network
+
+### 图像基础知识
+
+####  图像基本概念
+
+图像是人类视觉的基础，是自然景物的客观反映，是人类**认识世界和人类本身**的重要源泉。**“图”是物体反射或透射光的分布，“像“是人的视觉系统所接受的图在人脑中所形成的印象或认识**，[照片](https://baike.baidu.com/item/%E7%85%A7%E7%89%87/1465692?fromModule=lemma_inlink)、绘画、剪贴画、地图、书法作品、手写汉字、传真、卫星云图、影视画面、X光片、脑电图、[心电图](https://baike.baidu.com/item/%E5%BF%83%E7%94%B5%E5%9B%BE/399200?fromModule=lemma_inlink)等都是图像。
+
+在计算机中，按照颜色和灰度的多少可以将图像分为四种基本类型。
+
+- **二值图像**
+
+一幅二值图像的二维[矩阵](https://so.csdn.net/so/search?q=%E7%9F%A9%E9%98%B5&spm=1001.2101.3001.7020)仅由0、1两个值构成，**“0”代表黑色，“1”代表白色**。由于每一像素（矩阵中每一元素）取值仅有0、1两种可能，所以计算机中二值图像的数据类型通常为1个二进制位。二值图像通常用于文字、线条图的扫描识别（OCR）和掩膜图像的存储。
+
+<img src="./Python基础与高阶.assets/image-20261213163829415.png" alt="image-20261213163829415" style="zoom:50%;" />
+
+- **灰度图像**
+
+  **灰度图像矩阵元素的取值范围通常为[0，255]**。因此其数据类型一般为**8位无符号整数的（int8）**，这就是人们经常提到的256灰度图像。**“0”表示纯黑色，“255”表示纯白色，中间的数字从小到大表示由黑到白的过渡色。**二值图像可以看成是灰度图像的一个特例。
+
+- **索引图像**
+
+  索引图像的文件结构比较复杂，除了**存放图像的二维矩阵**外，还包括一个称之为**颜色索引矩阵MAP的二维数组**。MAP的大小由存放图像的矩阵元素值域决定，如矩阵元素值域为[0，255]，则MAP矩阵的大小为256Ⅹ3，**用MAP=[RGB]表示**。**MAP中每一行的三个元素分别指定该行对应颜色的红、绿、蓝单色值，MAP中每一行对应图像矩阵像素的一个灰度值**，如某一像素的灰度值为64，则该像素就与MAP中的第64行建立了映射关系，该像素在屏幕上的实际颜色由第64行的[RGB]组合决定。也就是说，图像在屏幕上显示时，每一像素的颜色由存放在矩阵中该像素的灰度值作为索引通过检索颜色索引矩阵MAP得到。
+
+<img src="./Python基础与高阶.assets/image-20261213163910601.png" alt="image-20261213163910601" style="zoom:50%;" />
+
+**真彩色RGB图像**
+
+RGB图像与索引图像一样都可以用来表示彩色图像。与索引图像一样，它分别用红（R）、绿（G）、蓝（B）三原色的组合来表示每个像素的颜色。但与索引图像不同的是，**RGB图像每一个像素的颜色值（由RGB三原色表示）直接存放在图像矩阵中**，由于每一像素的颜色需由R、G、B三个分量来表示，**M、N分别表示图像的行列数，三个M x N的二维矩阵分别表示各个像素的R、G、B三个颜色分量。**RGB图像的数据类型一般为8位无符号整形。**注意：通道的顺序是 BGR 而不是 RGB。**
+
+<img src="./Python基础与高阶.assets/image-20261213164025974.png" alt="image-20261213164025974" style="zoom:30%;" />
+
+| 图像类型     | 通道数           | 像素值范围       | 主要特点                                 | 常见用途                         |
+| ------------ | ---------------- | ---------------- | ---------------------------------------- | -------------------------------- |
+| **二值图像** | 1通道            | 0 或 1           | 每个像素只有黑与白两种值                 | 形态学操作、二值化、轮廓检测     |
+| **灰度图像** | 1通道            | 0 到 255         | 每个像素表示灰度（亮度）                 | 图像预处理、物体检测、人脸识别   |
+| **索引图像** | 1通道            | 0 到 255（索引） | 像素值为颜色表的索引，颜色表决定实际颜色 | 存储压缩、较少颜色的图像表示     |
+| **RGB图像**  | 3通道（R、G、B） | 0 到 255         | 每个像素由红、绿、蓝三个通道组成         | 普通彩色图像显示、图像处理与分析 |
+
+简单的讲：**图像是由像素点组成的，每个像素点的取值范围为: [0, 255] 。像素值越接近于0，颜色越暗，接近于黑色；像素值越接近于255，颜色越亮，接近于白色。**
+
+在深度学习中，我们使用的图像大多是彩色图，彩色图由RGB 3个通道组成，如下图所示：
+
+<img src="./Python基础与高阶.assets/image-20261213164048543.png" alt="image-20261213164048543" style="zoom:50%;" />
+
+####  图像加载
+
+使用 matplotlib 库来实际理解下上面讲解的图像知识。
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+# 像素值的理解
+def test01():
+    # 全0数组是黑色的图像
+    # H, W, C -> 高, 宽, 通道
+    img = np.zeros(shape=[200, 200, 3])
+    # 展示图像
+    plt.imshow(img)
+    # 对坐标轴进行设置
+    # off:关闭坐标轴
+    plt.axis("off")
+    plt.show()
+
+    # 全255数组是白色的图像
+    img = np.full(shape=[200, 200, 3], fill_value=255)
+    # 展示图像
+    plt.imshow(img)
+    plt.show()
+
+
+# 图像的加载
+def test02():
+    # 读取图像
+    img = plt.imread("data/img.jpg")
+    # 保存图像
+    plt.imsave("data/img1.jpg", img)
+    # 打印图像形状 高,宽,通道
+    print("图像的形状(H, W, C):\n", img.shape)
+    # 展示图像
+    plt.imshow(img)
+    plt.axis("off")
+    plt.show()
+
+
+if __name__ == '__main__':
+    test01()
+    test02()
+```
+
+**输出结果:**
+
+全黑和全白图像：
+
+<img src="./Python基础与高阶.assets/image-20261213175710763.png" alt="image-20261213175710763" style="zoom:50%;" />
+
+图像的形状为：
+
+```python
+图像的形状（H，W，C）:
+ (640, 640, 3)
+```
+
+<img src="./Python基础与高阶.assets/image-20261213175751259.png" alt="image-20261213175751259" style="zoom:50%;" />
+
+
+
+### CNN 概述
+
+####  什么是卷积神经网络
+
+**卷积神经网络是深度学习在计算机视觉领域的突破性成果，专门用于处理图像、视频、语音等数据的神经网络** 
+
+在计算机视觉领域, 往往我们输入的图像都很大，使用全连接网络的话，计算的代价较高。另外图像也很难保留原有的特征，导致图像处理的准确率不高。
+
+卷积神经网络（Convolutional Neural Network）是**含有卷积层的神经网络**。卷积层的**作用就是用来自动学习、提取图像的特征**。
+
+CNN网络主要由三部分构成：**卷积层、池化层和全连接层**构成：
+
+（1）卷积层负责提取图像中的局部特征
+
+（2）池化层用来大幅降低参数量级(降维)
+
+（3）全连接层类似人工神经网络的部分，用来输出想要的结果
+
+<img src="./Python基础与高阶.assets/image-20261213175826811.png" alt="image-20261213175826811" style="zoom:50%;" />
+
+上图中CNN要做的事情是：给定一张图片，是车还是马未知，是什么车也未知，现在需要模型判断这张图片里具体是一个什么东西，总之输出一个结果：如果是车，那是什么车
+
+- 最左边是
+  - 数据输入层：对数据做一些处理，比如去均值（各维度都减对应维度的均值，使得输入数据各个维度都中心化为0，避免数据过多偏差，影响训练效果）、归一化（把所有的数据都归一到同样的范围）、PCA等等。CNN只对训练集做“去均值”这一步。
+- 中间是
+  - 卷积层(CONV)：线性乘积求和，提取图像中的局部特征
+  - 激励层(RELU)：ReLU激活函数,输入数据转换成输出数据
+  - 池化层(POOL)：取区域平均值或最大值，大幅降低参数量级(降维)
+- 最右边是
+  - 全连接层(FC)：接收二维数据集，输出CNN模型预测结果
+
+
+
+#### 卷积神经网络应用
+
+**图像分类**：最常见的应用，例如识别图片中的物体类别
+
+**目标检测**：检测图像中物体的位置和类别
+
+**图像分割**：将图像分成多个区域，用于语义分割
+
+**人脸识别**：识别图像中的人脸
+
+**医学图像分析**：用于检测医学图像中的异常（如癌症检测、骨折检测等）
+
+**自动驾驶**：用于识别交通标志、车辆、行人
+
+
+
+####  **CNN中的经典算法/网络架构**
+
+**LeNet-5:**作为最早的CNN架构之一，证明了CNN在图像识别任务上的有效性，为后续的CNN发展奠定了基础
+
+- **卷积层:** 提取图像的边缘、角点等基本特征
+- **池化层 (子采样层):** 降低特征图的维度，减少计算量，并提高模型对输入图像微小变化的鲁棒性
+- **全连接层:** 将卷积层和池化层提取的特征进行组合，用于最终的分类
+
+**AlexNet:**显著提升了ImageNet图像分类的准确率，证明了深度学习在计算机视觉领域的潜力，并推动了深度学习的快速发展
+
+- **卷积层:** 使用更大的卷积核和更多的卷积核，提取更丰富的图像特征
+- **ReLU激活函数:** 加速训练过程，并提高模型的性能
+- **最大池化层:** 降低特征图的维度
+- **Dropout层(随机失活):** 防止过拟合
+- **全连接层:** 用于最终的分类
+
+**VGGNet:**探索了网络深度对性能的影响，证明了更深的网络可以提取更抽象和更具表达力的特征
+
+- **卷积层:** 使用更小的卷积核 (3x3)，并堆叠多个卷积层，增加了网络的深度，提取更复杂的特征
+- **最大池化层:** 降低特征图的维度
+- **全连接层:** 用于最终的分类
+
+**GoogLeNet (Inception):**提出了 Inception 模块，在提高性能的同时减少了计算量，为后续的网络架构设计提供了新的思路
+
+- **Inception 模块:** 并行使用不同大小的卷积核和池化操作，然后将它们的输出连接起来，增加了网络的宽度，提高了网络的效率
+
+**ResNet:**解决了深度网络训练困难的问题，使得可以训练更深的网络，从而显著提高了模型的性能
+
+- **残差块 (Residual Block):** 引入跳跃连接 (Shortcut Connection)，允许梯度直接反向传播到浅层，解决了深度网络的梯度消失问题，使得训练非常深的网络成为可能
+
+**DenseNet:**
+
+- **密集块 (Dense Block):** 将每一层都与之前的所有层连接，特征重用更加充分，进一步提高了网络的性能和参数效率
+- DenseNet通过密集连接（Dense Connectivity）在网络中各层之间建立了直接的连接，即每一层都接收前面所有层的输出作为输入。这种设计增强了特征传递和梯度流动，避免了梯度消失问题，并提高了信息的利用率
+
+
+
+###  卷积层
+
+> 卷积层（Convolutional Layer）通过卷积操作提取输入数据中的特征（例如图像中的边缘、纹理、形状等）。
+>
+> 卷积层利用卷积核（滤波器）对输入进行处理，从而生成特征图（feature map），并且每个卷积层能够提取不同层次的特征，从低级特征（如边缘）到高级特征（如物体的形状）。
+>
+> **卷积层的主要作用如下：**
+>
+> - **特征提取**：卷积层的主要作用是从输入图像中提取低级特征（如边缘、角点、纹理等）。通过多个卷积层的堆叠，网络能够逐渐从低级特征到高级特征（如物体的形状、区域等）进行学习。
+>
+> - **权重共享**：在卷积层中，同一个卷积核在整个输入图像上共享权重，这使得卷积层的参数数量大大减少，减少了计算量并提高了训练效率。
+>
+> - **局部连接**：卷积层中的每个神经元仅与输入图像的一个小局部区域相连，这称为**局部感受野**，这种局部连接方式更符合图像的空间结构，有助于捕捉图像中的局部特征。
+>
+> - **空间不变性**：由于卷积操作是局部的并且采用权重共享，卷积层在处理图像时具有**平移不变性**。也就是说，不论物体出现在图像的哪个位置，卷积层都能有效地检测到这些物体的特征。
+
+卷积层处理后的结果是特征图
+
+#### 卷积计算
+
+<img src="./Python基础与高阶.assets/image-20261213175929350.png" alt="image-20261213175929350" style="zoom:50%;" />
+
+
+
+1. input 表示输入的图像
+
+2. filter 表示卷积核, 也叫做滤波器(滤波矩阵)
+
+   - 一组固定的权重，因为每个神经元的多个权重固定，所以又可以看做一个恒定的滤波器filter
+   - 非严格意义上来讲，下图中红框框起来的部分便可以理解为一个滤波器，即带着**一组固定权重的神经元**。多个滤波器叠加便成了卷积层
+   - 一个卷积核就是一个神经元
+     												<img src="./Python基础与高阶.assets/image-20261213180017094.png" alt="image-20261213180017094" style="zoom:50%;" />
+3. input 经过 filter 得到输出为最右侧的图像，该图叫做特征图
+
+那么, 它是如何进行计算的呢？**卷积运算本质上就是在滤波器和输入数据的局部区域间做点积。**
+
+<img src="./Python基础与高阶.assets/image-20261213180035540.png" alt="image-20261213180035540" style="zoom:50%;" />
+
+
+
+左上角的点计算方法：
+
+![image-20261213180051936](./Python基础与高阶.assets/image-20261213180051936.png)
+
+
+
+按照上面的计算方法可以得到最终的特征图为:
+
+<img src="./Python基础与高阶.assets/image-20261213180109118.png" alt="image-20261213180109118" style="zoom:50%;" />
+
+图像上的卷积:
+
+在下图对应的计算过程中，输入是一定区域大小(width*height)的数据，和滤波器filter（带着一组固定权重的神经元）做内积后得到新的二维数据。
+
+<img src="./Python基础与高阶.assets/image-20261213180134837.png" alt="image-20261213180134837" style="zoom:60%;" />
+
+具体来说，左边是图像输入，中间部分就是滤波器filter（带着一组固定权重的神经元），不同的滤波器filter会得到不同的输出数据，比如颜色深浅、轮廓。相当于如果想提取图像的不同特征，则用不同的滤波器filter，提取想要的关于图像的特定信息：颜色深浅或轮廓。
+
+
+
+#### Padding（填充）
+
+通过上面的卷积计算过程，最终的特征图比原始图像小很多，如果想要保持经过卷积后的图像大小不变, 可以在**原图周围**添加 Padding 来实现。
+
+Padding（填充）操作是一种用于==在输入特征图的边界周围添加额外像素（通常是零）==。
+
+**Padding的主要作用：**
+
+- **保持空间维度：**如果不使用 padding，每次卷积操作后，特征图的尺寸都会缩小。多次卷积后，特征图会变得非常小，可能会丢失重要的边缘信息。Padding可以帮助维持输出特征图的尺寸与输入相同或接近相同。
+- **保留边缘信息：**图像边缘的像素在卷积过程中参与的计算次数较少，这意味着边缘信息在特征提取过程中容易丢失。Padding通过在边缘添加额外的像素，增加了边缘像素的参与度，从而更好地保留了边缘信息。
+- **提高性能：**Padding有助于避免由于特征图尺寸快速缩小而导致的信息丢失，从而提高模型的性能，尤其是在处理较小的图像或需要进行多层卷积时。
+
+**Padding的类型：**
+
+- **Valid Padding (No Padding):** 不进行任何填充。卷积核只在输入图像的有效区域内滑动。输出尺寸会缩小。 
+- **Same Padding:** 添加足够的填充，使得输出特征图的尺寸与输入相同。 
+- **Full Padding:** 尽可能多地添加填充，使得卷积核的每个元素都至少在输入图像上滑动一次。输出尺寸会增大。
+
+**Padding的选择：**取决于具体的应用场景和网络架构
+
+- **Valid Padding:** 适用于不需要保持输出尺寸的场景，或者输入图像足够大，边缘信息丢失不重要的情况。
+- **Same Padding:** 广泛应用于各种CNN架构中，因为它可以保持特征图的尺寸，方便网络设计和计算。
+- **Full Padding:** 较少使用，因为它会增加计算量，并且可能会在边缘引入一些伪影。
+
+<img src="./Python基础与高阶.assets/image-20261213180157162.png" alt="image-20261213180157162" style="zoom:33%;" />
+
+#### Stride（步长）
+
+Stride（步长）指的是**卷积核在图像上滑动时的步伐大小**，即每次卷积时卷积核在图像中向右（或向下）移动的像素数。步长直接影响卷积操作后输出特征图的尺寸，以及计算量和模型的特征提取能力。
+
+**Stride的作用:**
+
+- **降低计算复杂度：**更大的步长意味着卷积核移动的次数更少，从而减少了计算量，并加快了训练和推理速度。
+- 减1长越大，生成的特征图尺寸越小。这类似于池化的降维效果。
+- **增大感受野：**虽然更大的步长会减小特征图的尺寸，但它同时也会增大每个神经元在输入数据上的感受野。这意味着每个神经元能够捕捉到更大范围的输入信息。
+
+**Stride的选择：**取决于具体的应用场景和网络架构
+
+- **Stride = 1:** 这是最常见的设置，尤其是在网络的早期层。它允许保留更多的空间细节。
+- **Stride > 1:** 通常用于减小特征图的尺寸和增大感受野，例如在网络的后期层或需要进行快速降维时。 常见的设置包括 stride=2 或 stride=4。
+
+按照步长为1来移动卷积核，计算特征图如下所示：
+
+![image-20261213180551333](./Python基础与高阶.assets/image-20261213180551333.png)
+
+如果把Stride增大为2，也是可以提取特征图的，如下图所示：
+
+![image-20261213180617327](./Python基础与高阶.assets/image-20261213180617327.png)
+
+
+
+####  多通道卷积计算
+
+实际中的图像都是多个通道组成的，我们怎么计算卷积呢？
+
+<img src="./Python基础与高阶.assets/image-20261213180703515.png" alt="image-20261213180703515" style="zoom:50%;" />
+
+计算方法如下：
+
+1. 当输入有多个通道(Channel), 例如 RGB 三个通道, 此时要求卷积核需要拥有相同的通道数（图像有多少通道，每个卷积核就有多少通道）.
+2. 每个卷积核通道与对应的输入图像的各个通道进行卷积.
+3. 将每个通道的卷积结果按位相加得到最终的特征图.
+
+如下图所示:
+
+<img src="./Python基础与高阶.assets/image-20261213180725010.png" alt="image-20261213180725010" style="zoom:50%;" />
+
+
+
+#### 多卷积核卷积计算
+
+上面的例子里我们只使用一个卷积核进行特征提取, 实际对图像进行特征提取时, 我们需要使用多个卷积核进行特征提取. 这个多个卷积核可以理解为从不同到的视角、不同的角度对图像特征进行提取.
+
+那么, 当使用多个卷积核时, 应该怎么进行特征提取呢?
+
+![image-20261213180745364](./Python基础与高阶.assets/image-20261213180745364.png)
+
+通过以下例子查看多卷积核卷积计算流程:
+
+
+
+可以看到：
+
+- 两个神经元，意味着有两个滤波器
+- 数据窗口每次移动两个步长取3*3的局部数据，即stride=2
+- zero-padding=1。输入数据由`5*5*3`变为`7*7*3`
+- 左边是输入（**7\*7\*3**中，7*7代表图像的像素/长宽，3代表R、G、B 三个颜色通道）
+- 中间部分是两个不同的滤波器Filter w0、Filter w1
+- 最右边则是两个不同的输出
+
+#### 特征图大小
+
+输出特征图的大小与以下参数息息相关:
+
+1. size: 卷积核/过滤器大小，一般会选择为奇数，比如有 `1*1`, `3*3`， `5*5`
+2. Padding: 零填充的方式 
+3. Stride: 步长
+
+那计算方法如下图所示:
+
+1. 输入图像大小: W x W
+2. 卷积核大小: F x F
+3. Stride: S
+4. Padding: P
+5. 输出图像大小: N x N
+
+<img src="./Python基础与高阶.assets/image-20261213180845055.png" alt="image-20261213180845055" style="zoom: 45%;" />
+
+
+
+以下图为例:
+
+1. 图像大小: 5 x 5
+
+2. 卷积核大小: 3 x 3
+
+3. Stride: 1
+
+4. Padding: 1
+
+5. (5 - 3 + 2) / 1 + 1 = 5（如果除不尽向下取整）, 即得到的特征图大小为: 5 x 5
+
+   ![image-20261213180901372](./Python基础与高阶.assets/image-20261213180901372.png)
+
+####  PyTorch卷积层API
+
+在PyTorch中进行卷积的API是：
+
+```python
+conv = nn.Conv2d(in_channels, out_channels, kernel_size, stride, padding)
+
+"""
+参数说明：
+in_channels: 输入通道数，RGB图片一般是3
+out_channels: 输出通道，也可以理解为卷积核kernel的数量
+kernel_size：卷积核的高和宽设置，一般为3,5,7...
+stride：卷积核移动的步长
+	整数stride：表示在所有维度上使用相同的步长 stride=2 表示在水平和垂直方向上每次移动2个像素
+	元组stride: 允许在不同维度上设置不同的步长 stride=(2, 1) 表示在水平方向上步长为2，在垂直方向上步长为1
+padding：在四周加入padding的数量，默认补0
+	padding=0：不进行填充。
+	padding=1：在每个维度上填充 1 个像素（常用于保持输出尺寸与输入相同 padding=输入形状大小-输出形状大小）。
+	padding='same'（从 PyTorch 1.9+ 开始支持）：让输出特征图的尺寸与输入保持一致。PyTorch会自动计算需要的填充量。stride必须等于1，不支持跨行，因为计算padding时可能出现小数
+	padding=kernel_size-1：Full Padding 完全填充
+"""
+```
+
+我们接下来对下面的图片进行特征提取:
+
+![image-20261213180958519](./Python基础与高阶.assets/image-20261213180958519.png)
+
+下面演示多通道多卷积核卷积:
+
+```python
+import torch
+import torch.nn as nn
+import matplotlib.pyplot as plt
+
+# 对图像进行卷积
+# 1 读取图像 显示图像
+# 2 定义卷积层
+# 3 变换数据形状 1-转成tensor 2-通道要求[C H W] 3-批次数要求 [batch, C, H, W]
+# 4 给卷积层喂数据 [1, 3, 640, 640] ---> [1, 4, 319, 319])
+# (H-F+2p)/s +1 = (640-3+0)/2 + 1 = 319.5向下取整319
+def test01():
+
+    # 1 读取图像
+    img = plt.imread('./data/img.jpg')
+    print('img.shape', img.shape)
+
+    plt.imshow(img)
+    plt.show()
+
+    # 2 定义卷积层
+    myconv2d = nn.Conv2d(in_channels=3, out_channels=4, kernel_size=3, stride=2, padding=0)
+    print('myconv2d--->', myconv2d)
+
+    # 3 变换数据形状 
+	# ①转换成tensor
+    # ②通道要求[C, H, W], 默认[H, W, C]
+    # ③批次数要求[batch, C, H, W],多少个图像(一个图像是三维数组,四维有多少个三维就是多少个图像)
+    # [0, 1, 2] --> [2, 0, 1]
+    img2 = torch.tensor(img).permute(2, 0, 1)
+    print('img2.shape--->', img2.shape)
+	# 图像数为1,变为4维张量
+    img3 = img2.unsqueeze(0)
+    print('img3.shape--->', img3.shape)
+
+    # 4 给卷积层喂数据 [1, 3, 640, 640] ---> [1, 4, 319, 319])
+    # (H-F+2p)/s + 1 = (640-3+0)/2 + 1 = 319.5向下取整319
+    img4 = myconv2d(img3.type(torch.float32))
+    print('img4-->', img4.shape)
+
+
+if __name__ == '__main__':
+    test01()
+```
+
+**输出结果:**
+
+```python
+img.shape---> (640, 640, 3)
+myconv2d---> Conv2d(3, 4, kernel_size=(3, 3), stride=(2, 2))
+img2.shape---> torch.Size([3, 640, 640])
+img3.shape---> torch.Size([1, 3, 640, 640])
+img4--> torch.Size([1, 4, 319, 319])
+```
+
+对生成的特征图进行显示:
+
+```python
+# 对图像卷积 并显示卷积以后的特征图
+# 思路：去掉批次数 -> 转成[HWC] -->按照通道拿数据[:,:,0123]
+def test02():
+
+    # 1 读取图像
+    img = plt.imread('./data/img.jpg')
+    print('img.shape', img.shape)
+
+    plt.imshow(img)
+    plt.show()
+
+    # 2 定义卷积层
+    myconv2d = nn.Conv2d(in_channels=3, out_channels=4, kernel_size=3, stride=2, padding=0)
+    print('myconv2d--->', myconv2d)
+
+    # 3 变换数据形状 1-转成tensor 2-通道要求[C H W] 3-批次数要求 [batch, C, H, W]
+    # [0, 1, 2] --> [2, 0, 1]
+    img2 = torch.tensor(img).permute(2, 0, 1)
+    print('img2.shape--->', img2.shape)
+
+    img3 = img2.unsqueeze(0)
+    print('img3.shape--->', img3.shape)
+
+    # 4 给卷积层喂数据 [1, 3, 640, 640] ---> [1, 4, 319, 319])
+    # (H-F+2p)/s +1 = (640-3+0)/2 + 1 = 319.5向下取整319
+    img4 = myconv2d(img3.type(torch.float32))
+    print('img4-->', img4.shape)
+
+    # 5 查看特征图思路：去掉批次数 -> 转成[HWC] -->按照通道拿数据[:,:,0123]
+    img5 = img4[0] # 去掉批次数
+    print('去掉批次数img5.shape-->', img5.shape)
+    img6 = img5.permute(1, 2, 0)
+    print('去掉批次数以后，再进行HWC img6.shape-->', img6.shape)
+
+    feature1 = img6[:, :, 0].detach().numpy()
+    feature2 = img6[:, :, 1].detach().numpy()
+    feature3 = img6[:, :, 2].detach().numpy()
+    feature4 = img6[:, :, 3].detach().numpy()
+
+    plt.imshow(feature1)
+    plt.show()
+
+    plt.imshow(feature2)
+    plt.show()
+
+    plt.imshow(feature3)
+    plt.show()
+
+    plt.imshow(feature4)
+    plt.show()
+
+    
+if __name__ == '__main__':
+    test02()
+```
+
+**生成特征图显示:**
+
+![image-20261213181117668](./Python基础与高阶.assets/image-20261213181117668.png)
+
+### 池化层
+
+> 池化层（Pooling Layer）是用于降低输入数据的空间维度（例如图像的高度和宽度），从而减少计算量、减少内存消耗，并提高模型的鲁棒性。
+>
+> 池化层通常位于卷积层之后，它通过对卷积层输出的特征图进行下采样，保留最重要的特征信息，同时丢弃一些不重要的细节。
+>
+> **池化层的主要作用如下:**
+>
+> - **降维和计算量减少**：池化层通过减少特征图的尺寸，从而降低了计算量，特别是在多层网络中，随着层数的增加，池化能够显著减少计算资源的消耗。
+>
+> - **提高鲁棒性**：池化操作可以使得特征对小的变换、平移和旋转变得更加不敏感。这样，模型在面对噪声或图像的轻微变化时，依然能够稳定工作。
+>
+> - **防止过拟合**：通过池化减少了特征图的大小，减少了模型的复杂度，从而有助于防止过拟合，尤其是在较小的数据集上。
+>
+> - **抽象特征**：通过池化层的操作，可以提取更为抽象和高层次的特征，使得网络能够学习到更具泛化能力的表示。
+
+#### 池化层计算
+
+- 最大池化(Max Pooling) ：通过池化窗口进行最大池化，**取窗口中的最大值作为输出**
+
+  <img src="./Python基础与高阶.assets/1663589028409.png" style="zoom:50%;" />
+
+- 平均池化(Avg Pooling) ：**取窗口内的所有值的均值作为输出**
+
+  <img src="./Python基础与高阶.assets/1663589040380.png" style="zoom:50%;" />
+
+#### Padding（填充）
+
+<img src="./Python基础与高阶.assets/1734674337777.png" style="zoom:75%;" />
+
+#### Stride（步长）
+
+<img src="./Python基础与高阶.assets/1734674385856.png" style="zoom:75%;" />
+
+
+
+#### 多通道池化计算
+
+在处理多通道输入数据时，池化层对每个输入通道分别池化，而不是像卷积层那样将各个通道的输入相加。这意味着==池化层的输出和输入的通道数是相等。==
+
+**池化只在宽高维度上池化**，**在通道上是不发生池化**（池化前后，多少个通道还是多少个通道）
+
+<img src="./Python基础与高阶.assets/1734674742627.png" style="zoom:75%;" />
+
+#### PyTorch池化层API
+
+在PyTorch中进行池化的API是：
+
+```python
+# 最大池化
+nn.MaxPool2d(kernel_size=2, stride=2, padding=1)
+# 平均池化
+nn.AvgPool2d(kernel_size=2, stride=1, padding=0)
+"""
+参数说明：
+kernel_size：核的高和宽设置，一般为3,5,7...
+stride：核移动的步长
+padding：在四周加入padding的数量，默认补0
+"""
+```
+
+- 单通道池化
+
+  ```python
+  import torch
+  import torch.nn as nn
+  
+  
+  # 1. 单通道池化
+  # 定义输入数据 [1,3,3]
+  inputs = torch.tensor([[[0, 1, 2], [3, 4, 5], [6, 7, 8]]], dtype=torch.float)
+  # 修改stride，padding观察效果
+  # 1. 最大池化
+  pooling = nn.MaxPool2d(kernel_size=2, stride=1, padding=0)
+  output = pooling(inputs)
+  print("最大池化：\n", output)
+  # 2. 平均池化
+  pooling = nn.AvgPool2d(kernel_size=2, stride=1, padding=0)
+  output = pooling(inputs)
+  print("平均池化：\n", output)
+  ```
+
+  **输出结果:**
+
+  ```python
+  最大池化：
+   tensor([[[4., 5.],
+           [7., 8.]]])
+  平均池化：
+   tensor([[[2., 3.],
+           [5., 6.]]])
+  ```
+
+- 多通道池化
+
+  ```python
+  # 2. 多通道池化
+  # 定义输入数据 [3,3,3]
+  inputs = torch.tensor([[[0, 1, 2], [3, 4, 5], [6, 7, 8]],
+                         [[10, 20, 30], [40, 50, 60], [70, 80, 90]],
+                         [[11, 22, 33], [44, 55, 66], [77, 88, 99]]], dtype=torch.float)
+  # 最大池化
+  pooling = nn.MaxPool2d(kernel_size=2, stride=1, padding=0)
+  output = pooling(inputs)
+  print("多通道池化：\n", output)
+  ```
+
+  **输出结果:**
+
+  ```python
+  多通道池化：
+   tensor([[[ 4.,  5.],
+           [ 7.,  8.]],
+  
+          [[50., 60.],
+           [80., 90.]],
+  
+          [[55., 66.],
+           [88., 99.]]])
+  ```
+
+
+
+### 图像分类案例
+
+> 咱们使用前面学习到的知识来构建一个卷积神经网络, 并训练该网络实现图像分类。要完成这个案例，咱们需要学习的内容如下:
+> 了解 CIFAR10 数据集
+> 搭建卷积神经网络
+> 编写训练函数
+> 编写预测函数
+
+导入工具包
+
+```python
+import torch
+import torch.nn as nn
+from torchvision.datasets import CIFAR10
+from torchvision.transforms import ToTensor  # pip install torchvision -i https://mirrors.aliyun.com/pypi/simple/
+import torch.optim as optim
+from torch.utils.data import DataLoader
+import time
+import matplotlib.pyplot as plt
+from torchsummary import summary
+
+# 每批次样本数
+BATCH_SIZE = 8
+```
+
+#### CIFAR10 数据集
+
+CIFAR-10数据集5万张训练图像、1万张测试图像、10个类别、每个类别有6k个图像，图像大小32×32×3。下图列举了10个类，每一类随机展示了10张图片：
+
+<img src="./Python基础与高阶.assets/1663596223425.png" style="zoom:50%;" />
+
+PyTorch 中的 torchvision.datasets 计算机视觉模块封装了 CIFAR10 数据集, 使用方法如下:
+
+```python
+# 1. 数据集基本信息
+def create_dataset():
+    # 加载数据集:训练集数据和测试数据
+    # ToTensor: 将image（一个PIL.Image对象）转换为一个Tensor
+    train = CIFAR10(root='data', train=True, transform=ToTensor())
+    valid = CIFAR10(root='data', train=False, transform=ToTensor())
+    # 返回数据集结果
+    return train, valid
+
+
+if __name__ == '__main__':
+    # 数据集加载
+    train_dataset, valid_dataset = create_dataset()
+    # 数据集类别
+    print("数据集类别:", train_dataset.class_to_idx)
+    # 数据集中的图像数据
+    print("训练集数据集:", train_dataset.data.shape)
+    print("测试集数据集:", valid_dataset.data.shape)
+    # 图像展示
+    plt.figure(figsize=(2, 2))
+    plt.imshow(train_dataset.data[1])
+    plt.title(train_dataset.targets[1])
+    plt.show()
+```
+
+**输出结果：**
+
+```python
+数据集类别: {'airplane': 0, 'automobile': 1, 'bird': 2, 'cat': 3, 'deer': 4, 'dog': 5, 'frog': 6, 'horse': 7, 'ship': 8, 'truck': 9} 
+训练集数据集: (50000, 32, 32, 3) 
+测试集数据集: (10000, 32, 32, 3)
+```
+
+<img src="./Python基础与高阶.assets/1734675588681.png" style="zoom:50%;" />
+
+#### 搭建图像分类网络
+
+搭建的CNN网络结构如下:
+
+<img src="./Python基础与高阶.assets/1663596553400.png" style="zoom:75%;" />
+
+我们要搭建的网络结构如下:
+
+1. 输入形状: 32x32
+2. 第一个卷积层输入 3 个 Channel, 输出 6 个 Channel, Kernel Size 为: 3x3
+3. 第一个池化层输入 30x30, 输出 15x15, Kernel Size 为: 2x2, Stride 为: 2
+4. 第二个卷积层输入 6 个 Channel, 输出 16 个 Channel, Kernel Size 为 3x3
+5. 第二个池化层输入 13x13, 输出 6x6, Kernel Size 为: 2x2, Stride 为: 2
+6. 第一个全连接层输入 576 维, 输出 120 维
+7. 第二个全连接层输入 120 维, 输出 84 维
+8. 最后的输出层输入 84 维, 输出 10 维
+
+我们在每个卷积计算之后应用 relu 激活函数来给网络增加非线性因素。
+
+**构建网络代码实现如下:**
+
+```python
+# 模型构建
+class ImageClassification(nn.Module):
+    # 定义网络结构
+    def __init__(self):
+        super(ImageClassification, self).__init__()
+        # 定义网络层：卷积层+池化层
+        # 第一个卷积层, 输入图像为3通道,输出特征图为6通道,卷积核3*3
+        self.conv1 = nn.Conv2d(3, 6, stride=1, kernel_size=3)
+        # 第一个池化层, 核宽高2*2
+        self.pool1 = nn.MaxPool2d(kernel_size=2, stride=2)
+        # 第二个卷积层, 输入图像为6通道,输出特征图为16通道,卷积核3*3
+        self.conv2 = nn.Conv2d(6, 16, stride=1, kernel_size=3)
+        # 第二个池化层, 核宽高2*2
+        self.pool2 = nn.MaxPool2d(kernel_size=2, stride=2)
+        # 全连接层
+        # 第一个隐藏层 输入特征576个(一张图像为16*6*6), 输出特征120个
+        self.linear1 = nn.Linear(576, 120)
+        # 第二个隐藏层
+        self.linear2 = nn.Linear(120, 84)
+        # 输出层
+        self.out = nn.Linear(84, 10)
+        
+	# 定义前向传播
+    def forward(self, x):
+        # 卷积+relu+池化
+        x = torch.relu(self.conv1(x))
+        x = self.pool1(x)
+        # 卷积+relu+池化
+        x = torch.relu(self.conv2(x))
+        x = self.pool2(x)
+        # 将特征图做成以为向量的形式：相当于特征向量 全连接层只能接收二维数据集
+        # 由于最后一个批次可能不够8，所以需要根据批次数量来改变形状
+        # x[8, 16, 6, 6] --> [8, 576] -->8个样本,576个特征
+        # x.size(0): 第1个值是样本数 行数
+        # -1：第2个值由原始x剩余3个维度值相乘计算得到 列数(特征个数)
+        x = x.reshape(x.size(0), -1)
+        # 全连接层
+        x = torch.relu(self.linear1(x))
+        x = torch.relu(self.linear2(x))
+        # 返回输出结果
+        return self.out(x)
+
+
+if __name__ == '__main__':
+    # 模型实例化
+    model = ImageClassification()
+    summary(model, input_size=(3,32,32), batch_size=1)
+```
+
+<img src="./Python基础与高阶.assets/1734675868165.png" style="zoom:75%;" />
+
+#### 编写训练函数
+
+在训练时，使用多分类交叉熵损失函数，Adam 优化器。具体实现代码如下:
+
+```python
+def train(model, train_dataset):
+    # 构建数据加载器
+    dataloader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True)
+    criterion = nn.CrossEntropyLoss() # 构建损失函数
+    optimizer = optim.Adam(model.parameters(), lr=1e-3) # 构建优化方法
+    epoch = 100  # 训练轮数
+    for epoch_idx in range(epoch):
+        sum_num = 0   # 样本数量
+        total_loss = 0.0  # 损失总和
+        correct = 0  # 预测正确样本数
+        start = time.time()  # 开始时间
+        # 遍历数据进行网络训练
+        for x, y in dataloader:
+            model.train()
+            output = model(x)
+            loss = criterion(output, y)  # 计算损失
+            optimizer.zero_grad()  # 梯度清零
+            loss.backward()  # 反向传播
+            optimizer.step()  # 参数更新
+            correct += (torch.argmax(output, dim=-1) == y).sum()  # 计算预测正确样本数
+            # 计算每次训练模型的总损失值 loss是每批样本平均损失值
+            total_loss += loss.item()*len(y)  # 统计损失和
+            sum_num += len(y)
+        print('epoch:%2s loss:%.5f acc:%.2f time:%.2fs' %(epoch_idx + 1,total_loss / sum_num,correct / sum_num,time.time() - start))
+    # 模型保存
+    torch.save(model.state_dict(), 'model/image_classification.pth')
+            
+
+if __name__ == '__main__':
+    # 数据集加载
+    train_dataset, valid_dataset = create_dataset()
+    # 模型实例化
+    model = ImageClassification()
+    # 模型训练
+    train(model,train_dataset)
+```
+
+**输出结果：**
+
+```python
+epoch: 1 loss:1.59926 acc:0.41 time:28.97s
+epoch: 2 loss:1.32861 acc:0.52 time:29.98s
+epoch: 3 loss:1.22957 acc:0.56 time:29.44s
+epoch: 4 loss:1.15541 acc:0.59 time:30.45s
+epoch: 5 loss:1.09832 acc:0.61 time:29.69s
+...
+epoch:96 loss:0.30592 acc:0.89 time:37.28s
+epoch:97 loss:0.29255 acc:0.90 time:37.11s
+epoch:98 loss:0.29470 acc:0.90 time:36.98s
+epoch:99 loss:0.29472 acc:0.90 time:36.79s
+epoch:100 loss:0.29903 acc:0.90 time:37.66s
+```
+
+#### 编写预测函数
+
+加载训练好的模型，对测试集中的1万条样本进行预测，查看模型在测试集上的准确率。
+
+```python
+def test(valid_dataset):
+    # 构建数据加载器
+    dataloader = DataLoader(valid_dataset, batch_size=BATCH_SIZE, shuffle=False)
+    # 加载模型并加载训练好的权重
+    model = ImageClassification()
+    model.load_state_dict(torch.load('model/image_classification.pth'))
+    # 模型切换评估模式, 如果网络模型中有dropout/BN等层, 评估阶段不进行相应操作
+    model.eval()
+    # 计算精度
+    total_correct = 0
+    total_samples = 0
+    # 遍历每个batch的数据，获取预测结果，计算精度
+    for x, y in dataloader:
+        output = model(x)
+        total_correct += (torch.argmax(output, dim=-1) == y).sum()
+        total_samples += len(y)
+    # 打印精度
+    print('Acc: %.2f' % (total_correct / total_samples))
+    
+
+if __name__ == '__main__':
+    test(valid_dataset)
+```
+
+**输出结果：**
+
+```python
+Acc: 0.57
+```
+
+####  模型优化
+
+CNN网络模型在训练集样本上的准确率远远高于测试集,说明模型产生了过拟合问题,我们把学习率由1e-3修改为1e-4、增加网络参数量和增加dropout正则化
+
+```python
+class ImageClassification(nn.Module):
+	def __init__(self):
+		super(ImageClassification, self).__init__()
+		self.conv1 = nn.Conv2d(3, 32, stride=1, kernel_size=3)
+		self.pool1 = nn.MaxPool2d(kernel_size=2, stride=2)
+		self.conv2 = nn.Conv2d(32, 128, stride=1, kernel_size=3)
+		self.pool2 = nn.MaxPool2d(kernel_size=2, stride=2)
+
+		self.linear1 = nn.Linear(128 * 6 * 6, 2048)
+		self.linear2 = nn.Linear(2048, 2048)
+		self.out = nn.Linear(2048, 10)
+		# Dropout层，p表示神经元被丢弃的概率
+		self.dropout = nn.Dropout(p=0.5)
+
+	def forward(self, x):
+		x = torch.relu(self.conv1(x))
+		x = self.pool1(x)
+		x = torch.relu(self.conv2(x))
+		x = self.pool2(x)
+		# 由于最后一个批次可能不够 32，所以需要根据批次数量来 flatten
+		x = x.reshape(x.size(0), -1)
+		x = torch.relu(self.linear1(x))
+		# dropout正则化
+		# 训练集准确率远远高于测试准确率,模型产生了过拟合
+		x = self.dropout(x)
+		x = torch.relu(self.linear2(x))
+		x = self.dropout(x)
+		return self.out(x)
+```
+
+经过训练，模型在测试集的准确率由 0.57，提升到了 0.93，我们也可以自己修改相应的网络结构、训练参数等来提升模型的性能。
+
+
+
+
+
+## 8 Recurrent Neural Network
+
+### 概念
+
+循环神经网络（Recurrent Neural Network, RNN）是一种==专门处理序列数据的神经网络==。与传统的前馈神经网络不同，RNN具有“**循环**”结构，能够处理和记住前面时间步的信息，使其特别适用于时间序列数据或有时序依赖的任务。
+
+我们要明确什么是**序列数据**，时间序列数据是指在不同时间点上收集到的数据，这类数据反映了某一事物、现象等随时间的变化状态或程度。这是时间序列数据的定义，当然这里也可以不是时间，比如文字序列，但总归序列数据有一个特点——**后面的数据跟前面的数据有关系**。
+
+时序依赖：后面的数据和前面的数据有关。
+
+例如：小明去了超市，他买了一袋苹果 -> 分析：苹果是在超市买的
+
+<img src="./Python基础与高阶.assets/image-20261224175828157.png" alt="image-20261224175828157" style="zoom:50%;" />
+
+### 应用场景
+
+- **自然语言处理（NLP）**：文本生成、语言建模、机器翻译、情感分析等。
+- **时间序列预测**：股市预测、气象预测、传感器数据分析等。
+- **语音识别**：将语音信号转换为文字。
+- **音乐生成**：通过学习音乐的时序模式来生成新乐曲。
+
+
+
+### NLP概述
+
+自然语言处理（Nature language Processing, NLP）研究的主要是==通过计算机算法来理解自然语言。==
+
+对于自然语言来说，处理的数据主要就是**人类的语言**，例如：汉语、英语、法语等，该类型的数据不像我们前面接触过的结构化数据、或者图像数据可以很方便的进行数值化。
+
+NLP的目标是让机器能够“听懂”和“读懂”自然语言，并进行有效的交流和分析。
+
+NLP涵盖了从文本到语音、从语音到文本的各个方面，它涉及多种技术，包括语法分析、语义理解、情感分析、机器翻译等。
+
+
+
+<img src="./Python基础与高阶.assets/image-20261224170611618.png" alt="image-20261224170611618" style="zoom:50%;" />
+
+**Prepoccessing**
+
+语料：好好学习，天天向上
+
+切词：好好、学习、天天、向上
+
+构建词向量：数字矩阵，假设128维，就是用128个数字，来表示一个词
+
+**Dense Embedding**：密集嵌入，把文字信息转为词向量
+
+**Output Units**：情感分析、文本分类、实体提取、翻译、主题分析
+
+
+
+****
+
+### 词嵌入层
+
+> 在 **RNN（Recurrent Neural Network）** 中，**词嵌入层（Word Embedding Layer）** 是处理自然语言数据的关键组成部分。它将输入的离散单词（通常是词汇表中的索引）转换为连续的、低维的向量表示，从而使得神经网络能够理解和处理这些词汇的语义信息。
+
+#### 词嵌入层作用
+
+词嵌入层的主要目的是**将每个词映射为一个固定长度的向量（将文本转换为向量）**，这些向量能够捕捉词与词之间的语义关系。
+
+传统的文本表示方法（如one-hot编码）无法反映单词之间的相似性，因为在one-hot编码中，每个单词都被表示为一个**高维稀疏向量**，而词嵌入通过**低维稠密向量**表示单词，能够更好地捕捉词汇之间的语义相似性。
+
+词嵌入层首先会根据输入的词的数量构建一个**词向量矩阵**，例如: 我们有 100 个词，每个词希望转换成 128 维度的向量，那么构建的矩阵形状即为: 100*128，输入的每个词都对应了一个该矩阵中的一个向量。
+
+
+
+<img src="./Python基础与高阶.assets/image-20261224173019982.png" alt="image-20261224173019982" style="zoom:50%;" />
+
+#### 词嵌入层在RNN中的作用
+
+- **输入表示**：RNN通常用于处理序列数据。在处理文本时，RNN的输入是由单词构成的序列。由于神经网络不能直接处理离散的单词标识符（如整数索引或字符），因此需要通过词嵌入层将每个单词转换为一个固定长度的稠密向量。这些向量作为RNN的输入，帮助RNN理解词语的语义。
+- **降低维度**：词嵌入层将原本高维的稀疏表示（如one-hot编码）转化为低维的稠密向量，减少了计算量，同时保持了词汇之间的语义关系。
+- **捕捉语义相似性**：通过训练，词嵌入能够学习到词语之间的关系。例如，语义相似的词（如“猫”和“狗”）在向量空间中会比较接近，而语义不相关的词（如“猫”和“汽车”）则会较为遥远。
+
+####  词嵌入层工作流程
+
+- **初始化词向量**：词嵌入层的初始词向量通常会使用随机初始化或者通过加载预训练的词向量（如Word2Vec或GloVe）进行初始化。
+
+- **输入索引**：每个单词在词汇表中都有一个唯一的索引。输入文本（例如一个句子）会先被分词，然后每个单词会被转换为相应的索引。
+
+- **查找词向量**：词嵌入层将这些单词索引映射为对应的词向量。这些词向量是一个低维稠密向量，表示该词的语义。
+
+- **输入到RNN**：这些词向量作为RNN的输入，RNN处理它们并根据上下文生成一个序列的输出。
+
+#### 词嵌入层使用
+
+在PyTorch中，我们可以**使用 nn.Embedding 词嵌入层来实现输入词的向量化**。
+
+nn.Embedding 对象构建时，最主要有两个参数:
+
+- num_embeddings：表示**词的数量**
+
+- embedding_dim：表示**用多少维的向量来表示每个词**
+
+```python
+nn.Embedding(num_embeddings=10, embedding_dim=4)
+```
+
+接下来，我们将会学习如何将词转换为词向量，其步骤如下:
+
+1. 先将语料进行分词，构建词与索引的映射，我们可以把这个映射叫做词表，词表中每个词都对应了一个唯一的索引；
+2. 然后使用 nn.Embedding 构建词嵌入矩阵，词索引对应的向量即为该词对应的数值化后的向量表示。
+
+例如，我们的文本数据为: "北京冬奥的进度条已经过半，不少外国运动员在完成自己的比赛后踏上归途。"，接下来，我们看下如何使用词嵌入层将其进行转换为向量表示，步骤如下：
+
+```python
+import torch
+import torch.nn as nn
+import jieba # pip install jieba -i https://pypi.mirrors.ustc.edu.cn/simple/
+
+
+if __name__ == '__main__':
+    # 0.文本数据
+    text = '北京冬奥的进度条已经过半，不少外国运动员在完成自己的比赛后踏上归途。'
+    # 1. 文本分词
+    words = jieba.lcut(text)
+    print('文本分词:', words)
+    # 2.分词去重并保留原来的顺序获取所有的词语
+    unique_words = list(set(words))
+    print("去重后词的个数:\n",len(unique_words))
+    # 3. 构建词嵌入层
+    # num_embeddings: 表示词的总数量
+    # embedding_dim: 表示词嵌入的维度
+    embed = nn.Embedding(num_embeddings=len(unique_words), embedding_dim=4)
+    print("词嵌入的结果：\n",embed)
+    # 4. 词语的词向量表示
+    for i, word in enumerate(unique_words):
+        # 获得词嵌入向量
+        word_vec = embed(torch.tensor(i))
+        print('%s\t' % word, word_vec)
+```
+
+**输出结果：**
+
+```python
+文本分词: ['北京', '冬奥', '的', '进度条', '已经', '过半', '，', '不少', '外国', '运动员', '在', '完成', '自己', '的', '比赛', '后', '踏上', '归途', '。']
+去重后词的个数:
+ 18
+词嵌入的结果：
+ Embedding(18, 4)
+ 北京	 tensor([-1.8043,  1.7860, -0.7821, -0.3167], grad_fn=<EmbeddingBackward0>)
+  的	 tensor([-1.4856, -0.5639,  0.2745,  0.1087], grad_fn=<EmbeddingBackward0>)
+ 冬奥	 tensor([ 0.6969, -0.5615,  1.6524, -0.2651], grad_fn=<EmbeddingBackward0>)
+ 自己	 tensor([1.7163, 0.9710, 0.0193, 1.4562], grad_fn=<EmbeddingBackward0>)
+ 不少	 tensor([ 0.8770, -1.0347,  0.4939,  1.6718], grad_fn=<EmbeddingBackward0>)
+ 归途	 tensor([ 0.0619,  0.0355, -1.6510,  0.8121], grad_fn=<EmbeddingBackward0>)
+ 比赛	 tensor([-1.7128,  0.0681,  2.4199,  0.2714], grad_fn=<EmbeddingBackward0>)
+进度条	 tensor([-0.6706,  0.4089, -0.5371,  0.1093], grad_fn=<EmbeddingBackward0>)
+ 外国	 tensor([ 0.5665, -0.3168, -0.2065,  0.7682], grad_fn=<EmbeddingBackward0>)
+ 完成	 tensor([ 1.4640, -0.2800, -0.2242, -0.3790], grad_fn=<EmbeddingBackward0>)
+ 过半	 tensor([ 1.8026,  0.9831, -0.7177,  0.6779], grad_fn=<EmbeddingBackward0>)
+ 踏上	 tensor([-1.0745, -0.2610, -1.5350, -0.1767], grad_fn=<EmbeddingBackward0>)
+运动员	 tensor([1.8748, 0.2093, 1.9471, 0.3893], grad_fn=<EmbeddingBackward0>)
+  ，	 tensor([-1.2841, -0.0675, -0.1263, -0.6892], grad_fn=<EmbeddingBackward0>)
+  在	 tensor([ 0.6202, -0.0106,  1.0504,  0.0299], grad_fn=<EmbeddingBackward0>)
+ 已经	 tensor([2.4461, 0.2113, 0.9387, 0.1680], grad_fn=<EmbeddingBackward0>)
+  后	 tensor([-1.1989,  0.8727, -0.9484,  0.0578], grad_fn=<EmbeddingBackward0>)
+  。	 tensor([0.4020, 0.7357, 0.3571, 1.2355], grad_fn=<EmbeddingBackward0>)
+```
+
+
+
+
+
+### 循环网络层
+
+文本数据是具有序列特性的，例如: "我爱你", 这串文本就是具有序列关系的，"爱" 需要在 "我" 之后，"你" 需要在 "爱" 之后, 如果颠倒了顺序，那么可能就会表达不同的意思。
+
+为了表示出数据的序列关系，我们需要使用循环神经网络(Recurrent Nearal Networks, RNN) 来对数据进行建模，RNN 是一个具有记忆功能的网络，它作用于处理带有序列特点的样本数据。
+
+####  RNN网络层原理
+
+当我们希望使用循环网络来对 "我爱你" 进行语义提取时，RNN计算过程是什么样的呢？
+
+![image-20261224200258768](./Python基础与高阶.assets/image-20261224200258768.png)
+
+
+
+上图中h表示==隐藏状态==，隐藏状态保存了**序列数据中的历史信息**，并将这些信息传递给下一个时间步，从而允许RNN处理和预测序列数据中的元素。
+
+每一次的输入都会包含两个值：**上一个时间步的隐藏状态、当前状态的输入值x**
+
+每一次的输出都会包含两个值：**输出当前时间步的隐藏状态、当前时间步的预测结果y**
+
+**隐藏状态作用：**
+
+- **记忆功能**：隐藏状态就像RNN的记忆，它能够在不同的时间步之间传递信息。当一个新的输入进入网络时，当前的隐藏状态会结合这个新输入来生成新的隐藏状态。
+
+- **上下文理解**：由于隐藏状态携带了过去的信息，它可以用于理解和生成与上下文相关的输出。这对于语言模型、机器翻译等任务尤其重要。
+
+- **连接不同时间步**：隐藏状态通过网络内部的循环连接将各个时间步连接起来，使得网络可以处理变长的序列数据。
+
+上图中，为了更加容易理解，虽然画了 3 个神经元, 但是实际上只有一个神经元，"我爱你" 三个字是重复输入到同一个神经元中。
+
+
+
+​												<img src="./Python基础与高阶.assets/image-20261224192310054.png" alt="image-20261224192310054" style="zoom:50%;" />
+
+
+
+我们举个例子来理解上图的工作过程，假设我们要实现文本生成，也就是输入 "我爱" 这两个字，来预测出 "你"，其如下图所示:
+
+<img src="./Python基础与高阶.assets/02.png" style="zoom:50%;" />
+
+将上图展开成不同时间步的形式，如下图所示:
+
+
+
+<img src="./Python基础与高阶.assets/image-20261224192401524.png" alt="image-20261224192401524" style="zoom:50%;" />
+
+
+
+首先初始化出第一个隐藏状态，一般都是全0的一个向量，然后将 "我" 进行词嵌入，转换为向量的表示形式，送入到第一个时间步，然后输出隐藏状态 h1，然后将 h1 和 "爱" 输入到第二个时间步，得到隐藏状态 h2, 将 h2 送入到全连接网络，得到 "你" 的预测概率。
+
+
+
+**关键参数**：
+
+**input_size** ：表示每个时间步的输入特征维度。例如，在文本处理中，是每个词的词向量维度，如果每个词用 128 维词向量表示，那么 input_size 就是 128。
+
+**hidden_size** ：表示隐藏状态的维度，也就是单向 RNN 每一层在每个时间步输出的特征数。它决定了模型用多少个数来表示当前输入和历史信息。
+
+**num_layers** ：表示堆叠的 RNN 层数，默认为 1。如果设置为 2，第一层在每个时间步的输出就会作为第二层在对应时间步的输入。
+
+
+
+<img src="./Python基础与高阶.assets/image-20261226233941318.png" alt="image-20261226233941318" style="zoom:50%;" />
+
+#### **RNN神经元内部计算**
+
+**1. 计算隐藏状态：**每个时间步的隐藏状态$$h_t$$是根据当前输入$$x_t$$和前一时刻的隐藏状态$$h_{t-1}$$计算的。
+
+<img src="./Python基础与高阶.assets/image-20261224192434166.png" alt="image-20261224192434166" style="zoom:50%;" />
+
+上述公式中:
+
+- $$W_{ih}$$ 表示输入数据的权重
+- $$b_{ih}$$ 表示输入数据的偏置
+- $$W_{hh}$$ 表示输入隐藏状态的权重
+- $$b_{hh}$$ 表示输入隐藏状态的偏置
+- $$h_{t-1}$$ 表示输入隐藏状态
+- $$h_t$$ 表示输出隐藏状态
+
+最后对输出的结果使用tanh激活函数进行计算，得到该神经元你的输出隐藏状态。
+
+**2. 计算当前时刻的输出：**网络的输出$$y_t$$是当前时刻的隐藏状态经过一个线性变换得到的。
+
+​			$$y_t=W_{hy}h_t+b_y$$
+
+- $$y_t$$ 是当前时刻的输出（通常是一个向量，表示当前时刻的预测值，RNN层的预测值）
+- $$h_t$$ 是当前时刻的隐藏状态
+- $$W_{hy}$$ 是从隐藏状态到输出的权重矩阵
+- $$b_y$$ 是输出层的偏置项
+
+**3. 词汇表映射**：输出$$y_t$$是一个**向量**，该向量经过**全连接层**后输出得到最终预测结果$$y_{pred}$$，$$y_{pred}$$中每个元素代表当前时刻生成词汇表中某个词的得分（或概率，通过激活函数：如**softmax**）。==词汇表有多少个词，$$y_{pred}$$就有多少个元素值，最大元素值对应的词就是当前时刻预测生成的词。==
+
+
+
+#### **神经元工作机制总结**
+
+- **接收输入**：每个RNN神经元接收来自输入数据$$x_t$$和前一时刻的隐藏状态$$h_{t-1}$$。
+
+- **更新隐藏状态**：神经元通过一个加权和（由权重矩阵和偏置项组成）更新当前时刻的隐藏状态$$h_t$$，该隐藏状态包含了来自过去的记忆以及当前输入的信息。
+
+- **输出计算**：基于当前隐藏状态$$h_t$$，神经元生成当前时刻的输出$$y_t$$，该输出可以用于任务的最终预测。
+
+
+
+<img src="./Python基础与高阶.assets/image-20261224192455568.png" alt="image-20261224192455568" style="zoom:50%;" />
+
+
+
+### 文本生成案例
+
+文本生成任务是一种常见的自然语言处理任务，输入一个开始词能够预测出后面的词序列。本案例将会使用循环神经网络来实现周杰伦歌词生成任务。
+
+<img src="./Python基础与高阶.assets/1734750013375.png" style="zoom:75%;"/>
+
+#### 导入工具包
+
+```python
+import torch
+import jieba
+from torch.utils.data import DataLoader
+import torch.nn as nn
+import torch.optim as optim
+import time
+```
+
+#### 数据集
+
+我们收集了周杰伦从第一张专辑《Jay》到第十张专辑《跨时代》中的歌词，来训练神经网络模型，当模型训练好后，我们就可以用这个模型来创作歌词。数据集如下：
+
+```python
+想要有直升机
+想要和你飞到宇宙去
+想要和你融化在一起
+融化在宇宙里
+我每天每天每天在想想想想著你
+这样的甜蜜
+让我开始相信命运
+感谢地心引力
+让我碰到你
+漂亮的让我面红的可爱女人
+...
+```
+
+该数据集共有 5819 行文本。
+
+#### 构建词表
+
+在进行自然语言处理任务之前，首要做的就是构建词表。
+
+所谓的词表就是将语料进行分词，然后给每一个词分配一个唯一的编号，便于我们送入词嵌入层。
+
+<img src="./Python基础与高阶.assets/1734750711996.png" style="zoom:75%;"/>
+
+接下来, 我们对周杰伦歌词的数据进行处理构建词表，具体流程如下：
+
+- 获取文本数据
+- 分词，并进行去重
+- 构建词表
+
+```python
+# 获取数据，并进行分词，构建词表
+def build_vocab():
+    # 数据集位置
+    file_name = 'data/jaychou_lyrics.txt'
+    # 分词结果存储位置
+    # 唯一词列表
+    unique_words = []
+    # 每行文本分词列表
+    all_words = []
+    # 遍历数据集中的每一行文本
+    for line in open(file_name, 'r', encoding='utf-8'):
+        # 使用jieba分词,分割结果是一个列表
+        words = jieba.lcut(line)
+        # print(words)
+        # 所有的分词结果存储到all_words，其中包含重复的词组
+        all_words.append(words)
+        # 遍历分词结果，去重后存储到unique_words
+        for word in words:
+            if word not in unique_words:
+                unique_words.append(word)
+    # 语料中词的数量
+    word_count = len(unique_words)
+    # 词到索引映射
+    word_to_index = {word: idx for idx, word in enumerate(unique_words)}
+    # 歌词文本用词表索引表示
+    corpus_idx = []
+    # 遍历每一行的分词结果
+    for words in all_words:
+        temp = []
+        # 获取每一行的词，并获取相应的索引
+        for word in words:
+            temp.append(word_to_index[word])
+        # 在每行词之间添加空格隔开
+        temp.append(word_to_index[' '])
+        # 获取当前文档中每个词对应的索引
+        corpus_idx.extend(temp)
+    return unique_words, word_to_index, word_count, corpus_idx
+
+
+if __name__ == "__main__":
+    # 获取数据
+    unique_words, word_to_index, unique_word_count, corpus_idx = build_vocab()
+    print("词的数量：\n",unique_word_count)
+    print("去重后的词:\n",unique_words)
+    print("每个词的索引：\n",word_to_index)
+    print("当前文档中每个词对应的索引：\n",corpus_idx)
+```
+
+我们的词典主要包含了:
+
+- unique_words: 存储了每个词
+
+- word_to_index: 存储了词到编号的映射
+
+  <img src="./Python基础与高阶.assets/1734751188623.png" style="zoom:75%;"/>
+
+#### 构建数据集对象
+
+我们在训练的时候，为了便于读取语料，并送入网络，所以我们会构建一个Dataset对象
+
+```python
+class LyricsDataset(torch.utils.data.Dataset):
+	def __init__(self, corpus_idx, num_chars):
+		# 文档数据中词的索引
+		self.corpus_idx = corpus_idx
+		# 每个句子中词的个数
+		self.num_chars = num_chars
+		# 文档数据中词的数量，不去重
+		self.word_count = len(self.corpus_idx)
+		# 句子数量
+		self.number = self.word_count // self.num_chars
+
+	# len(obj)时自动调用此方法
+	def __len__(self):
+		# 返回句子数量
+		return self.number
+
+	# obj[idx]时自动调用此方法
+	def __getitem__(self, idx):
+		# idx指词的索引，并将其修正索引值到文档的范围里面
+		"""
+		我 爱你 中国 , 亲爱 的 母亲
+		word_count: 7
+		num_chars: 2 一个句子由num_chars个词组成
+		word_count-num_chars-2: 7-2-1=4  -1:网络预测结果y在x上后移一个词取值-1
+		idx=5->start=4
+		"""
+		start = min(max(idx, 0), self.word_count - self.num_chars - 1)
+		end = start + self.num_chars
+		# 输入值
+		x = self.corpus_idx[start: end]
+		# 网络预测结果（目标值）
+		y = self.corpus_idx[start + 1: end + 1]
+		# 返回结果
+		return torch.tensor(x), torch.tensor(y)
+
+
+if __name__ == "__main__":
+	# 获取数据
+	unique_words, word_to_index, unique_word_count, corpus_idx = build_vocab()
+	# 数据获取实例化
+	dataset = LyricsDataset(corpus_idx, 5)
+	# 查看句子数量
+	print('句子数量：', len(dataset))
+	# x, y = dataset.__getitem__(0)
+	x, y = dataset[0]
+	print("网络输入值：", x)
+	print("目标值：", y)
+```
+
+**输出结果：**
+
+```python
+句子数量： 9827
+网络输入值： tensor([ 0,  1,  2,  3, 40])
+目标值： tensor([ 1,  2,  3, 40,  0])
+```
+
+#### 构建网络模型
+
+我们用于实现《歌词生成》的网络模型，主要包含了三个层:
+
+- 词嵌入层: 用于将语料转换为词向量
+
+- 循环网络层: 提取句子语义
+
+- 全连接层: 输出对词典中每个词的预测概率
+
+```python
+# 模型构建
+class TextGenerator(nn.Module):
+    def __init__(self, unique_word_count):
+        super(TextGenerator, self).__init__()
+        # 初始化词嵌入层: 语料中词的数量, 词向量的维度为128
+        self.ebd = nn.Embedding(unique_word_count, 128)
+        # 循环网络层: 词向量维度128, 隐藏向量维度256, 网络层数1
+        self.rnn = nn.RNN(128, 256, 1)
+        # 输出层: 特征向量维度256与隐藏向量维度相同, 词表中词的个数
+        self.out = nn.Linear(256, unique_word_count)
+        
+    def forward(self, inputs, hidden):
+        # 输出维度: (batch, seq_len, 词向量维度128)
+        # batch：句子数量
+        # seq_len： 句子长度， 每个句子由多少个词 词数量
+        embed = self.ebd(inputs)
+        # rnn层x的表示形式为(seq_len, batch, 词向量维度128)
+        # output的表示形式与输入x类似，为(seq_len, batch, 词向量维度256)
+        # 前后的hidden形状要一样, 所以DataLoader加载器的batch数要能被整数
+        output, hidden = self.rnn(embed.transpose(0, 1), hidden)
+        # 全连接层输入二维数据， 词数量*词维度
+        # 输入维度: (seq_len*batch, 词向量维度256) 
+        # 输出维度: (seq_len*batch, 语料中词的数量)
+        # output: 每个词的分值分布，后续结合softmax输出概率分布
+        output = self.out(output.reshape(shape=(-1, output.shape[-1])))
+        # 网络输出结果
+        return output, hidden
+    
+    def init_hidden(self, bs):
+        # 隐藏层的初始化:[网络层数, batch, 隐藏层向量维度]
+        return torch.zeros(1, bs, 256)
+    
+    
+if __name__ == "__main__":
+	# 获取数据
+	unique_words, word_to_index, unique_word_count, corpus_idx = build_vocab()
+	model = TextGenerator(unique_word_count)
+	for named, parameter in model.named_parameters():
+		print(named)
+		print(parameter)
+```
+
+#### 构建训练函数
+
+前面的准备工作完成之后, 我们就可以编写训练函数。训练函数主要负责编写数据迭代、送入网络、计算损失、反向传播、更新参数，其流程基本较为固定。
+
+由于我们要实现文本生成，文本生成本质上，输入一串文本，预测下一个文本，也属于分类问题，所以，我们使用多分类交叉熵损失函数。优化方法我们学习过 SGB、AdaGrad、Adam 等，在这里我们选择学习率、梯度自适应的 Adam 算法作为我们的优化方法。
+
+训练完成之后，我们使用 torch.save 方法将模型持久化存储。
+
+```python
+def train():
+	# 构建词典
+	unique_words, word_to_index, unique_word_count, corpus_idx = build_vocab()
+	# 数据集 LyricsDataset对象，并实现了 __getitem__ 方法
+	lyrics = LyricsDataset(corpus_idx=corpus_idx, num_chars=32)
+	# 查看句子数量
+	# print(lyrics.number)
+	# 初始化模型
+	model = TextGenerator(unique_word_count)
+	# 数据加载器 DataLoader对象，并将lyrics dataset对象传递给它
+	lyrics_dataloader = DataLoader(lyrics, shuffle=True, batch_size=5)
+	# 损失函数
+	criterion = nn.CrossEntropyLoss()
+	# 优化方法
+	optimizer = optim.Adam(model.parameters(), lr=1e-3)
+	# 训练轮数
+	epoch = 10
+	for epoch_idx in range(epoch):
+		# 训练时间
+		start = time.time()
+		iter_num = 0  # 迭代次数
+		# 训练损失
+		total_loss = 0.0
+		# 遍历数据集 DataLoader 会在后台调用 dataset.__getitem__(index) 来获取每个样本的数据和标签，并将它们组合成一个 batch
+		for x, y in lyrics_dataloader:
+			# 隐藏状态的初始化
+			hidden = model.init_hidden(bs=5)
+			# 模型计算
+			output, hidden = model(x, hidden)
+			# 计算损失
+			# y形状为(batch, seq_len), 需要转换成一维向量->160个词的下标索引
+            # output形状为(seq_len, batch, 词向量维度)
+            # 需要先将y进行维度交换(和output保持一致)再改变形状
+            y = torch.transpose(y, 0, 1).reshape(shape=(-1,))
+			loss = criterion(output, y)
+			optimizer.zero_grad()
+			loss.backward()
+			optimizer.step()
+			iter_num += 1  # 迭代次数加1
+			total_loss += loss.item()
+		# 打印训练信息
+		print('epoch %3s loss: %.5f time %.2f' % (epoch_idx + 1, total_loss / iter_num, time.time() - start))
+	# 模型存储
+	torch.save(model.state_dict(), 'model/lyrics_model_%d.pth' % epoch)
+
+    
+if __name__ == "__main__":
+	train()
+```
+
+**输出结果：**
+
+```python
+epoch   1 loss: 1.84424 time 5.75
+epoch   2 loss: 0.21154 time 5.91
+epoch   3 loss: 0.12014 time 5.85
+epoch   4 loss: 0.10625 time 5.73
+epoch   5 loss: 0.10226 time 5.58
+epoch   6 loss: 0.10009 time 5.65
+epoch   7 loss: 0.09942 time 5.66
+epoch   8 loss: 0.09783 time 5.66
+epoch   9 loss: 0.09663 time 5.75
+epoch  10 loss: 0.09568 time 5.77
+```
+
+#### 构建预测函数
+
+从磁盘加载训练好的模型，进行预测。预测函数，输入第一个指定的词，我们将该词输入网路，预测出下一个词，再将预测的出的词再次送入网络，预测出下一个词，以此类推，知道预测出我们指定长度的内容。
+
+```python
+def predict(start_word, sentence_length):
+    # 构建词典
+    unique_words, word_to_index, unique_word_count, _ = build_vocab()
+    # 构建模型
+    model = TextGenerator(unique_word_count)
+    # 加载参数
+    model.load_state_dict(torch.load('model/lyrics_model_10.pth'))
+    # 隐藏状态
+    hidden = model.init_hidden(bs=1)
+    # 将起始词转换为索引
+    word_idx = word_to_index[start_word]
+    # 产生的词的索引存放位置
+    generate_sentence = [word_idx]
+    # 遍历到句子长度，获取每一个词
+    for _ in range(sentence_length):
+        # 模型预测
+        output, hidden = model(torch.tensor([[word_idx]]), hidden)
+        # 获取预测结果
+        word_idx = torch.argmax(output)
+        generate_sentence.append(word_idx)
+        # 根据产生的索引获取对应的词，并进行打印
+    for idx in generate_sentence:
+        print(unique_words[idx], end='')
+        
+        
+if __name__ == '__main__':
+    # 调用预测函数
+    predict('分手', 50)
+```
+
+
+
+#### **输出结果：**
+
+```python
+分手的话像语言暴力
+ 我已无能为力再提起 决定中断熟悉
+ 周杰伦 周杰伦
+ 一步两步三步四步望著天 看星星
+ 一颗两颗三颗四颗 连成线背著背默默许下心愿
+ 看远方的星
+```
 
 
 

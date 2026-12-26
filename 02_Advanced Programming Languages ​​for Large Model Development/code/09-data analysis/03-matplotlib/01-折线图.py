@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt  # plot 画板画画
 import matplotlib
 
 # 注意:新版本需要指定 matplotlib 使用 TkAgg 作为图形后端来渲染和显示图表
-matplotlib.use('TkAgg')
+# matplotlib.use('TkAgg')
 # 注意:中文显示需要额外设置字体
 plt.rcParams['font.sans-serif'] = ['Heiti TC']
 plt.rcParams['axes.unicode_minus'] = (
